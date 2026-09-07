@@ -36,7 +36,8 @@
     window.addEventListener('scroll', function() {
       if (!scrollTicking) {
         requestAnimationFrame(function() {
-          if (window.scrollY > 300) {
+          var showAfter = Math.max(700, document.documentElement.scrollHeight * 0.45);
+          if (window.scrollY > showAfter) {
             btn.classList.add('visible');
           } else {
             btn.classList.remove('visible');
@@ -173,6 +174,34 @@
     }
   }
 
+  function initResponsiveChrome() {
+    var nav = document.querySelector('nav');
+    var sticky = document.querySelector('.mobile-sticky-bar');
+    var hero = document.getElementById('home-hero');
+    var ticking = false;
+
+    function update() {
+      var y = window.scrollY || 0;
+      if (nav) nav.classList.toggle('is-scrolled', y > 24);
+      if (sticky) {
+        var home = document.getElementById('page-home');
+        var threshold = hero && home && home.classList.contains('active')
+          ? Math.max(420, hero.offsetHeight * 0.72)
+          : 240;
+        sticky.classList.toggle('is-visible', y > threshold);
+      }
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', function() {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    }, { passive: true });
+    update();
+  }
+
   // === 5. SKELETON LOADING ===
   function showSkeletons() {
     var grid = document.getElementById('servicesGrid');
@@ -189,6 +218,7 @@
   document.addEventListener('DOMContentLoaded', function() {
     initThemeToggle();
     initScrollTop();
+    initResponsiveChrome();
 
     // Insert breadcrumb containers
     ['page-service', 'page-info', 'page-booking'].forEach(function(id) {

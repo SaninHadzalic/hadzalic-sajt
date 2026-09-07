@@ -6,6 +6,8 @@
 <script src="js/supabase.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="js/business-hours.js"></script>
+<script defer src="js/seo.js"></script>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.googletagmanager.com https://cdn.emailjs.com https://static.cloudflareinsights.com https://app.trysoro.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://res.cloudinary.com https://app.trysoro.com data: blob:; connect-src 'self' https://*.supabase.co https://api.emailjs.com https://www.google-analytics.com https://www.mod-files.com https://app.trysoro.com; frame-src https://www.youtube.com https://www.instagram.com https://www.mod-files.com https://www.google.com https://maps.google.com https://app.trysoro.com;">
 
 <!-- ═══ SEO META ═══ -->
@@ -47,16 +49,13 @@
   "telephone": "+381600779443",
   "address": {
     "@type": "PostalAddress",
+    "streetAddress": "Bjelopoljski put 219, Kovačevac",
     "addressLocality": "Prijepolje",
+    "postalCode": "31300",
     "addressRegion": "Zlatibor",
     "addressCountry": "RS"
   },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": "43.3922",
-    "longitude": "19.6447"
-  },
-  "openingHours": "Mo-Sa 08:00-20:00",
+  "openingHours": "Mo-Su 09:00-15:00",
   "sameAs": [
     "https://www.instagram.com/hadzalic.coding/",
     "https://www.facebook.com/profile.php?id=61576995186700",
@@ -73,11 +72,6 @@
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "EGR softversko rješenje"}},
       {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "OBD kodiranje skrivenih funkcija"}}
     ]
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5",
-    "reviewCount": "200"
   }
 }
 </script>
@@ -85,6 +79,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://res.cloudinary.com">
+<link rel="preload" as="image" href="images/hero-carplay-generated.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero-mobile-final.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
 <link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/dgsgohodv/image/upload/w_64,h_64,c_fill/v1772801234/Hadzalic_Coding-01_gfzvxw.jpg">
 <link rel="apple-touch-icon" href="https://res.cloudinary.com/dgsgohodv/image/upload/w_200,h_200,c_fill/v1772801234/Hadzalic_Coding-01_gfzvxw.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;600;700;800&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -144,7 +140,7 @@
       "name": "Gdje se nalazite i da li radite vikendima?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nalazimo se u Prijepolju, Srbija. Radimo od ponedjeljka do subote od 08:00 do 20:00. Termin možete zakazati online na hadzalic.co ili putem WhatsApp-a."
+        "text": "Nalazimo se na adresi Bjelopoljski put 219, Kovačevac, Prijepolje 31300, Srbija. Radimo svakog dana od 09:00 do 15:00. Zahtev za termin možete poslati preko sajta ili WhatsApp-a; termin potvrđujemo nakon dogovora."
       }
     },
     {
@@ -234,7 +230,7 @@
       <span></span><span></span><span></span>
     </button>
     <button class="nav-logo" id="navLogo">
-      <img src="images/logo-badge-circle.png" alt="Hadzalic Coding" class="nav-logo-img">
+      <img src="images/logo-badge-circle.webp" alt="Hadzalic Coding" class="nav-logo-img" width="72" height="72" decoding="async">
       <span class="logo-h">Hadzalic</span><span class="logo-sep"></span><span class="logo-c">Coding</span>
     </button>
     <div class="nav-tagline">
@@ -680,7 +676,7 @@
         </a>
         <div class="footer-contact-item footer-address">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff3b5c" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span data-i18n="footerAddress">Prijepolje, Srbija</span>
+          <span data-i18n="footerAddress">Bjelopoljski put 219, Kovačevac, Prijepolje 31300</span>
         </div>
       </div>
     </div>
@@ -857,6 +853,39 @@
      RADOVI PAGE
 ══════════════════════════════════════════ -->
 <div class="page" id="page-radovi">
+  <div class="works-page-hero">
+    <span class="works-page-kicker">Portfolio</span>
+    <h1>Stvarna vozila.<br><span>Stvarni rezultati.</span></h1>
+    <p>Od CarPlay aktivacije i kodiranja do navigacije i ECU optimizacije.</p>
+  </div>
+  <div class="works-page-wrap">
+    <button class="works-featured" onclick="openRadModal('audi-q7')">
+      <span class="works-featured-media">
+        <img src="https://res.cloudinary.com/dgsgohodv/image/upload/f_auto,q_auto,w_1200/v1772751297/IMG_1250_pare7z.jpg" alt="Audi Q7 kodiranje, navigacija i CarPlay" loading="lazy">
+      </span>
+      <span class="works-featured-copy">
+        <span class="works-tag">Izdvojeni projekat</span>
+        <strong>Audi Q7</strong>
+        <span>Kodiranje, najnovije navigacione mape, CarPlay i aktivacija dodatnih funkcija.</span>
+        <span class="works-result">8 urađenih funkcija <b>Otvori projekat →</b></span>
+      </span>
+    </button>
+
+    <div class="works-visual-grid">
+      <a href="/usluge/carplay" data-route="/usluge/carplay" class="works-visual-card">
+        <img src="https://res.cloudinary.com/dgsgohodv/image/upload/f_auto,q_auto,w_800/v1772751295/IMG_0861_hfx9e9.jpg" alt="CarPlay aktivacija" loading="lazy">
+        <span><small>Infotainment</small><strong>CarPlay aktivacija</strong></span>
+      </a>
+      <a href="/usluge/aktivacija" data-route="/usluge/aktivacija" class="works-visual-card">
+        <img src="https://res.cloudinary.com/dgsgohodv/image/upload/f_auto,q_auto,w_800/v1772751299/IMG_1235_ek60s9.jpg" alt="Aktivacija dodatnih funkcija" loading="lazy">
+        <span><small>Kodiranje</small><strong>Dodatne funkcije</strong></span>
+      </a>
+      <a href="/usluge/navi" data-route="/usluge/navi" class="works-visual-card">
+        <img src="https://res.cloudinary.com/dgsgohodv/image/upload/f_auto,q_auto,w_800/v1772754875/466D130D-4755-4963-8564-7C5253815DFA_tsqtyy.jpg" alt="Ažuriranje navigacionih mapa" loading="lazy">
+        <span><small>Navigacija</small><strong>Najnovije mape</strong></span>
+      </a>
+    </div>
+  </div>
   <div class="page-header">
     <h1>Naši Radovi</h1>
     <p class="page-sub">Pregled urađenih projekata — chiptuning, kodiranje, aktivacije i više</p>
@@ -962,7 +991,7 @@
         <p class="cinfo-desc" data-i18n="contactInfoDesc">Stručni servis kodiranja vozila u Prijepolju. Kontaktirajte nas putem telefona, e-maila ili društvenih mreža.</p>
         <div class="cinfo-item">
           <div class="cinfo-icon">📍</div>
-          <div class="cinfo-txt"><strong data-i18n="contactLblLoc">Lokacija</strong><span data-i18n="contactValLoc">Prijepolje, Srbija</span></div>
+          <div class="cinfo-txt"><strong data-i18n="contactLblLoc">Lokacija</strong><span data-i18n="contactValLoc">Bjelopoljski put 219, Kovačevac, Prijepolje 31300</span></div>
         </div>
         <div class="cinfo-item">
           <div class="cinfo-icon">📞</div>
@@ -1021,7 +1050,7 @@
   <div class="map-hero">
     <div class="map-hero-wrap">
       <iframe
-        src="https://www.google.com/maps?q=43.334221469699685,19.6461902&z=15&output=embed"
+        src="https://www.google.com/maps?q=Bjelopoljski%20put%20219%2C%20Kova%C4%8Devac%2C%20Prijepolje%2031300%2C%20Srbija&z=15&output=embed"
         width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
       </iframe>
     </div>
@@ -1038,19 +1067,19 @@
     <div class="map-info-card">
       <div class="map-info-icon">&#128205;</div>
       <div class="map-info-label" data-i18n="mapLblAddr">Adresa</div>
-      <div class="map-info-val" data-i18n="mapValAddr">Prijepolje, Srbija</div>
+      <div class="map-info-val" data-i18n="mapValAddr">Bjelopoljski put 219, Kovačevac, Prijepolje 31300</div>
     </div>
     <div class="map-info-card">
       <div class="map-info-icon">&#128338;</div>
       <div class="map-info-label" data-i18n="mapLblHours">Radno vrijeme</div>
-      <div class="map-info-val" data-i18n="mapValHours">Pon–Pet 09–18h | Sub 09–14h</div>
+      <div class="map-info-val" data-i18n="mapValHours">Svakog dana 09:00–15:00</div>
     </div>
     <div class="map-info-card">
       <div class="map-info-icon">&#128222;</div>
       <div class="map-info-label" data-i18n="mapLblPhone">Telefon / WhatsApp</div>
       <div class="map-info-val"><a href="tel:+381600779443" class="loc-link">060 077 9443</a></div>
     </div>
-    <a href="https://www.google.com/maps/dir/?api=1&destination=43.334221469699685,19.6461902" target="_blank" class="map-info-card map-info-cta">
+    <a href="https://www.google.com/maps/dir/?api=1&destination=Bjelopoljski%20put%20219%2C%20Kova%C4%8Devac%2C%20Prijepolje%2031300%2C%20Srbija" target="_blank" rel="noopener" class="map-info-card map-info-cta">
       <div class="map-info-icon">&#128663;</div>
       <div class="map-info-label" data-i18n="mapLblNav">Navigacija</div>
       <div class="map-info-val" style="color:var(--blue);font-weight:700;" data-i18n="mapValNav">Otvori u Google Maps →</div>
@@ -1578,9 +1607,9 @@
 
         <a href="#" id="bReserveBtn" class="btn-reserve" target="_blank">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          <span data-i18n="bookReserve">Rezerviši termin na WhatsApp</span>
+          <span data-i18n="bookReserve">Pošalji zahtev na WhatsApp</span>
         </a>
-        <p class="breserve-note">Email upit stiže direktno na <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f890999c829994919bd69b979c9db89f95999194d69b9795">[email&#160;protected]</a> 📧</p>
+        <p class="breserve-note">Zahtev šaljete u WhatsApp razgovoru. Termin je potvrđen tek nakon našeg dogovora o datumu, vremenu i usluzi.</p>
       </div>
 
     </div>
@@ -2862,7 +2891,7 @@ var TRANSLATIONS = {
     footerTagline: "Profesionalni automotive coding & chiptuning. Vaš pouzdan partner za kodiranje, aktivaciju funkcija i optimizaciju vozila.",
     footerNav: "Navigacija", footerHome: "Početna", footerRadovi: "Naši Radovi",
     fSvc1: "Chiptuning", fSvc2: "Kodiranje funkcija", fSvc3: "CarPlay aktivacija", fSvc4: "Softverska rješenja", fSvc5: "Dijagnostika",
-    footerAddress: "Prijepolje, Srbija",
+    footerAddress: "Bjelopoljski put 219, Kovačevac, Prijepolje 31300",
     // Ticker
     tickerLabel: "NOVO",
     tick1: "🌐 Sajt je LIVE na hadzalic.co",
@@ -2892,7 +2921,7 @@ var TRANSLATIONS = {
     contactH2: "Kontaktirajte Nas", contactDesc: "Imate pitanje ili ste spremni za booking? Pišite nam!",
     contactInfoTitle: "Hadzalic Coding 🌐",
     contactInfoDesc: "Stručni servis kodiranja vozila u Prijepolju. Kontaktirajte nas putem telefona, e-maila ili društvenih mreža.",
-    contactLblLoc: "Lokacija", contactValLoc: "Prijepolje, Srbija",
+    contactLblLoc: "Lokacija", contactValLoc: "Bjelopoljski put 219, Kovačevac, Prijepolje 31300",
     contactLblPhone: "Telefon / WhatsApp", contactLblEmail: "Email", contactLblInsta: "Instagram",
     contactFormTitle: "Pošaljite Upit",
     contactLblName: "Ime i Prezime", contactPhName: "Vaše ime...",
@@ -2910,8 +2939,8 @@ var TRANSLATIONS = {
     // Map
     mapTag: "Gdje nas naći", mapH2: "Lokacija",
     mapDesc: "Nalazimo se u Prijepolju, Srbija. Kliknite na mapu za navigaciju!",
-    mapLblAddr: "Adresa", mapValAddr: "Prijepolje, Srbija",
-    mapLblHours: "Radno vrijeme", mapValHours: "Pon–Pet 09–18h | Sub 09–14h",
+    mapLblAddr: "Adresa", mapValAddr: "Bjelopoljski put 219, Kovačevac, Prijepolje 31300",
+    mapLblHours: "Radno vreme", mapValHours: "Svakog dana 09:00–15:00",
     mapLblPhone: "Telefon / WhatsApp", mapLblNav: "Navigacija", mapValNav: "Otvori u Google Maps →",
     // Blog
     blogPageDesc: "Savjeti, novosti i trikovi iz svijeta auto kodiranja",
@@ -2949,7 +2978,7 @@ var TRANSLATIONS = {
     bookStep3: "Kontakt i napomena", bookStep3Sub: "Unesite email i dodajte napomenu",
     bookNotePh: "npr. Imam active greške na tabli, zanima me i cijena za chiptuning Stage 1...",
     bookSummary: "Pregled upita", bookSumVehicle: "🚗 Vozilo:", bookSumServices: "🔧 Usluge:",
-    bookReserve: "Rezerviši termin na WhatsApp",
+    bookReserve: "Pošalji zahtev na WhatsApp",
     // Mobile sticky
     msbWa: "WhatsApp upit", msbBook: "📅 Zakaži termin",
     // Cookie
@@ -2997,8 +3026,8 @@ var TRANSLATIONS = {
     igText: "Pratite nas na Instagramu za najnovije radove i savjete.",
     igFollow: "Zapratite",
     // Online status
-    statusOnline: "🟢 Trenutno dostupan — pišite na WhatsApp 060 077 9443",
-    statusOffline: "💬 Brz odgovor na WhatsApp — 060 077 9443",
+    statusOnline: "🟢 Radno vreme 09:00–15:00 — WhatsApp 060 077 9443",
+    statusOffline: "💬 Pišite na WhatsApp — radimo svakog dana 09:00–15:00",
     // Alerts & status messages
     alertSelectService: "Molimo odaberi najmanje jednu uslugu.",
     alertSelectVehicle: "Molimo odaberi marku, upiši model i odaberi godište.",
@@ -3094,15 +3123,13 @@ var TRANSLATIONS = {
   }
 };
 
-// Route on initial page load
+// Route immediately on initial page load. All page containers are already parsed
+// above this script, so waiting for DOMContentLoaded only causes a flash of home.
 (function() {
   var path = window.location.pathname;
   var query = new URLSearchParams(window.location.search);
   if ((path !== '/' && path !== '/index.html' && path !== '') || query.has('post')) {
-    // Replace current history entry instead of pushing
-    document.addEventListener('DOMContentLoaded', function() {
-      setTimeout(function() { handleRoute(false); }, 100);
-    });
+    handleRoute(false);
   }
 })();
 
@@ -3240,11 +3267,9 @@ document.addEventListener('DOMContentLoaded', function() {
     setInterval(updateCountdown, 1000);
   }
 
-  // Online status u tickeru — dostupan 11:00 do 01:00
+  // Business hours use the workshop timezone, not the visitor's timezone.
   function updateOnlineBadge() {
-    var now = new Date();
-    var h = now.getHours();
-    var isOnline = (h >= 11 || h < 1);
+    var isOnline = window.HadzalicHours.isOpen(new Date());
     var span = document.getElementById('tickerStatusSpan');
     if (!span) return;
     if (isOnline) {
@@ -3500,6 +3525,12 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
   window.showBooking = showBooking;
+  // Keep the year list current without removing existing older vehicles.
+  var bookingYearSelect = document.getElementById('bYear');
+  var latestBookingYear = Number(bookingYearSelect.options[1].value);
+  for (var bookingYear = latestBookingYear + 1; bookingYear <= new Date().getFullYear(); bookingYear++) {
+    bookingYearSelect.insertBefore(new Option(String(bookingYear), String(bookingYear)), bookingYearSelect.options[1]);
+  }
   document.getElementById('navBooking').addEventListener('click', showBooking);
 
   // Back from booking
@@ -3980,15 +4011,17 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <script>
 (function() {
+  var visitCount = Number(localStorage.getItem('hcVisitCount') || '0') + 1;
+  localStorage.setItem('hcVisitCount', String(visitCount));
   setTimeout(function() {
-    if (sessionStorage.getItem('igToastShown')) return;
+    if (visitCount < 2 || sessionStorage.getItem('igToastShown')) return;
     var toast = document.getElementById('igToast');
     if (!toast) return;
     sessionStorage.setItem('igToastShown', '1');
     toast.style.pointerEvents = 'auto';
     toast.style.transform = 'translateY(0)';
     toast.style.opacity = '1';
-  }, 8000);
+  }, 45000);
 
   window.closeIgToast = function() {
     var toast = document.getElementById('igToast');
@@ -4201,15 +4234,15 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="admin-card">
         <div class="admin-card-title" onclick="toggleAdminSection('radnoSection')">Radno Vrijeme <span style="float:right;font-size:0.8rem;">&#9660;</span></div>
         <div id="radnoSection" style="display:none;margin-top:12px;">
-          <div style="font-size:0.72rem;color:rgba(255,255,255,0.35);background:rgba(48,209,88,0.08);border-radius:6px;padding:7px 10px;margin-bottom:10px;">Trenutno aktivno: <strong style="color:rgba(48,209,88,0.7);">11:00 — 01:00</strong> (automatski prati sat na serveru)</div>
+          <div style="font-size:0.72rem;color:rgba(255,255,255,0.35);background:rgba(48,209,88,0.08);border-radius:6px;padding:7px 10px;margin-bottom:10px;">Trenutno aktivno: <strong style="color:rgba(48,209,88,0.7);">09:00 — 15:00</strong> (svakog dana, vremenska zona Europe/Belgrade)</div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
             <div>
               <label style="font-size:0.72rem;color:rgba(255,255,255,0.4);display:block;margin-bottom:4px;">Pocetak rada</label>
-              <input type="time" id="adminWorkStart" value="11:00" onchange="adminSave()" class="admin-input" title="Trenutno: 11:00">
+              <input type="time" id="adminWorkStart" value="09:00" onchange="adminSave()" class="admin-input" title="Trenutno: 09:00">
             </div>
             <div>
               <label style="font-size:0.72rem;color:rgba(255,255,255,0.4);display:block;margin-bottom:4px;">Kraj rada</label>
-              <input type="time" id="adminWorkEnd" value="01:00" onchange="adminSave()" class="admin-input" title="Trenutno: 01:00">
+              <input type="time" id="adminWorkEnd" value="15:00" onchange="adminSave()" class="admin-input" title="Trenutno: 15:00">
             </div>
           </div>
           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
@@ -4993,8 +5026,8 @@ function populateAdminFields(s) {
   setVal('adminBannerText', s.bannerText);
   setVal('adminBannerDate', s.bannerDate);
   setChk('adminForceOnline', s.forceOnline);
-  setVal('adminWorkStart', s.workStart || '11:00');
-  setVal('adminWorkEnd', s.workEnd || '01:00');
+  setVal('adminWorkStart', s.workStart || '09:00');
+  setVal('adminWorkEnd', s.workEnd || '15:00');
   setChk('adminVacation', s.vacation);
   setVal('adminVacFrom', s.vacFrom);
   setVal('adminVacTo', s.vacTo);
@@ -5076,8 +5109,8 @@ function adminSave() {
     bannerText: document.getElementById('adminBannerText') ? document.getElementById('adminBannerText').value : '',
     bannerDate: document.getElementById('adminBannerDate') ? document.getElementById('adminBannerDate').value : '',
     forceOnline: document.getElementById('adminForceOnline') ? document.getElementById('adminForceOnline').checked : false,
-    workStart: document.getElementById('adminWorkStart') ? document.getElementById('adminWorkStart').value : '11:00',
-    workEnd: document.getElementById('adminWorkEnd') ? document.getElementById('adminWorkEnd').value : '01:00',
+    workStart: document.getElementById('adminWorkStart') ? document.getElementById('adminWorkStart').value : '09:00',
+    workEnd: document.getElementById('adminWorkEnd') ? document.getElementById('adminWorkEnd').value : '15:00',
     vacation: document.getElementById('adminVacation') ? document.getElementById('adminVacation').checked : false,
     vacFrom: document.getElementById('adminVacFrom') ? document.getElementById('adminVacFrom').value : '',
     vacTo: document.getElementById('adminVacTo') ? document.getElementById('adminVacTo').value : '',
@@ -5255,27 +5288,7 @@ window.addEventListener('load', function() {
     setTimeout(function() { showAdminPopup(s); }, 2000);
   }
 
-  // Intercept booking button - require login
-  var navBookingBtn = document.getElementById('navBooking');
-  if (navBookingBtn) {
-    navBookingBtn.addEventListener('click', function(e) {
-      var auth = getAuth();
-      if (!auth) return;
-      auth.getUser().then(function(r) {
-        if (!r.data || !r.data.user) {
-          // Not logged in - show auth modal with message
-          e.stopImmediatePropagation();
-          openAuthModal();
-          // Show hint
-          var hint = document.getElementById('authLoginHint');
-          if (hint) { hint.style.display = 'block'; }
-          // Switch to register tab
-          setTimeout(function() { switchAuthTab('register'); }, 100);
-        }
-        // If logged in, let original booking flow continue
-      });
-    }, true);
-  }
+  // Booking is available to guests; account access remains on navAccount.
 
   // Track service clicks
   document.querySelectorAll('.svc-btn').forEach(function(btn) {
@@ -7125,12 +7138,7 @@ document.addEventListener('click', function(e){
   var el=document.getElementById('locStatus');
   if(!el)return;
   function update(){
-    var now=new Date();
-    var day=now.getDay();// 0=Sun
-    var h=now.getHours(),m=now.getMinutes(),t=h*60+m;
-    var isOpen=false;
-    if(day>=1&&day<=5)isOpen=(t>=540&&t<1080);// Mon-Fri 9:00-18:00
-    else if(day===6)isOpen=(t>=540&&t<840);// Sat 9:00-14:00
+    var isOpen=window.HadzalicHours.isOpen(new Date());
     if(isOpen){
       el.className='loc-status open';
       el.innerHTML='<span class="loc-status-dot"></span> Otvoreno';
