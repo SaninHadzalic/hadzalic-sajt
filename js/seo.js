@@ -2,7 +2,7 @@
   'use strict';
   var origin = 'https://hadzalic.co';
   var pages = {
-    '/': ['CarPlay i kodiranje auta Prijepolje | Hadzalic Coding', 'CarPlay, Android Auto, kodiranje, navigacija i dijagnostika u Prijepolju. Pošaljite model vozila za proveru mogućnosti i dogovor o terminu.', 'page-home'],
+    '/': ['KORHEX ECU unlock i kodiranje | Hadzalic Coding Prijepolje', 'Flex + KORHEX u Prijepolju. Provera ECU otključavanja za vozila posle 2021, CarPlay, kodiranje i chiptuning. Pošaljite model i motor za proveru podrške.', 'page-home'],
     '/usluge': ['Usluge kodiranja i auto softvera | Hadzalic Coding', 'Pogledajte usluge: CarPlay, kodiranje funkcija, mape, dijagnostika i chiptuning uz partnera. Provera kompatibilnosti pre dogovora.', 'page-usluge'],
     '/usluge/carplay': ['CarPlay i Android Auto aktivacija | Prijepolje', 'Provera CarPlay i Android Auto podrške za vaš sistem. Pošaljite model, godište i fotografiju multimedije za ponudu u Prijepolju.', 'page-service'],
     '/usluge/aktivacija': ['Kodiranje Audi, BMW, VW i Škoda | Prijepolje', 'Aktivacija podržanih fabričkih funkcija za VAG, BMW i Mercedes. Mogućnosti zavise od opreme i sistema vašeg vozila.', 'page-service'],
@@ -19,6 +19,7 @@
     '/o-nama': ['O nama | Hadzalic Coding Prijepolje', 'Upoznajte Hadzalic Coding, servis za automobilsko kodiranje i softverske usluge u Kovačevcu, Prijepolje.', 'page-o-nama'],
     '/kontakt': ['Kontakt i lokacija | Hadzalic Coding Prijepolje', 'Bjelopoljski put 219, Kovačevac, Prijepolje 31300. Svakog dana 09:00–15:00. Telefon i WhatsApp: 060 077 9443.', 'page-kontakt'],
     '/zakazi': ['Zahtev za termin | Hadzalic Coding Prijepolje', 'Pošaljite podatke o vozilu i željenoj usluzi preko WhatsApp-a. Termin potvrđujemo nakon dogovora o mogućnostima, ceni i vremenu.', 'page-booking'],
+    '/blog/korhex-ecu-otkljucavanje-2021': ['Flex + KORHEX: ECU otključavanje za vozila 2021+ | Hadzalic Coding', 'Nova Magicmotorsport Flex + KORHEX oprema u Hadzalic Coding. Saznajte šta donosi za VAG, Mercedes-Benz, Peugeot i kako proveravamo podršku za vaše vozilo.', 'page-korhex-article'],
     '/blog': ['Saveti o kodiranju i multimediji | Hadzalic Coding', 'Vodiči i novosti o CarPlay-u, navigaciji, kodiranju i automobilskom softveru. Proverite mogućnosti svog vozila.', 'page-blog']
   };
   var aliases = {'/index.html':'/', '/booking':'/zakazi', '/info/carplay':'/usluge/carplay', '/info/hidden':'/usluge/aktivacija', '/info/chiptuning':'/usluge/chiptuning', '/info/navi':'/usluge/navi', '/info/dpf':'/usluge/dpf', '/info/obd':'/usluge/aktivacija'};
@@ -29,9 +30,20 @@
     if (!page && /^\/(blog|posts?|articles?)\//.test(route)) page = pages['/blog'];
     return { title: page ? page[0] : 'Hadzalic Coding', description: page ? page[1] : '',
       pageId: page ? page[2] : 'page-home', canonical: origin + canonical,
+      image: (canonical === '/' || canonical === '/blog/korhex-ecu-otkljucavanje-2021') ? origin + '/images/korhex-flex.webp' : 'https://res.cloudinary.com/dgsgohodv/image/upload/v1772801234/Hadzalic_Coding-01_gfzvxw.jpg',
       robots: page ? 'index, follow' : 'noindex, follow' };
   }
-  var api = { pages: pages, get: get };
+  var article = {
+    '@context': 'https://schema.org', '@type': 'BlogPosting',
+    headline: 'Flex + KORHEX je stigao: nove mogućnosti za vozila posle 2021.',
+    description: pages['/blog/korhex-ecu-otkljucavanje-2021'][1],
+    image: origin + '/images/korhex-flex.webp',
+    datePublished: '2026-12-09', dateModified: '2026-12-09', inLanguage: 'sr-Latn',
+    author: {'@type':'Organization', name:'Hadzalic Coding', url:origin},
+    publisher: {'@type':'Organization', name:'Hadzalic Coding', url:origin},
+    mainEntityOfPage: origin + '/blog/korhex-ecu-otkljucavanje-2021'
+  };
+  var api = { pages: pages, get: get, article: article };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   root.HadzalicSEO = api;
   function update() {
@@ -48,6 +60,14 @@
     set('meta[property="og:url"]', meta.canonical);
     set('meta[name="twitter:title"]', meta.title);
     set('meta[name="twitter:description"]', meta.description);
+    set('meta[property="og:image"]', meta.image);
+    set('meta[name="twitter:image"]', meta.image);
+    set('meta[property="og:type"]', meta.pageId === 'page-korhex-article' ? 'article' : 'website');
+    var schema = root.document.getElementById('korhexArticleSchema');
+    if (meta.pageId === 'page-korhex-article') {
+      if (!schema) { schema = root.document.createElement('script'); schema.id = 'korhexArticleSchema'; schema.type = 'application/ld+json'; root.document.head.appendChild(schema); }
+      schema.textContent = JSON.stringify(article);
+    } else if (schema) schema.remove();
     var link = root.document.querySelector('link[rel="canonical"]');
     if (link) link.href = meta.canonical;
   }

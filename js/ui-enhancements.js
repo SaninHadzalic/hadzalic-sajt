@@ -111,8 +111,8 @@
     // Wrap showBooking
     var origShowBooking = window.showBooking;
     if (origShowBooking) {
-      window.showBooking = function() {
-        origShowBooking();
+      window.showBooking = function(pushState) {
+        origShowBooking(pushState);
         updateBreadcrumb('booking', _t('bcBooking'));
       };
     }
@@ -120,8 +120,8 @@
     // Wrap showHome
     var origShowHome = window.showHome;
     if (origShowHome) {
-      window.showHome = function() {
-        origShowHome();
+      window.showHome = function(pushState) {
+        origShowHome(pushState);
         hideBreadcrumb();
       };
     }
@@ -163,13 +163,13 @@
       };
     }
     if (origShowBooking) {
-      window.showBooking = function() {
-        transitionTo(function() { origShowBooking(); });
+      window.showBooking = function(pushState) {
+        transitionTo(function() { origShowBooking(pushState); });
       };
     }
     if (origShowHome) {
-      window.showHome = function() {
-        transitionTo(function() { origShowHome(); });
+      window.showHome = function(pushState) {
+        transitionTo(function() { origShowHome(pushState); });
       };
     }
   }
@@ -177,7 +177,7 @@
   function initResponsiveChrome() {
     var nav = document.querySelector('nav');
     var sticky = document.querySelector('.mobile-sticky-bar');
-    var hero = document.getElementById('home-hero');
+    var hero = document.getElementById('korhex-hero') || document.getElementById('home-hero');
     var ticking = false;
 
     function update() {

@@ -4,11 +4,12 @@
 <base href="/">
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
+<script src="js/safe-content.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="js/business-hours.js"></script>
 <script defer src="js/seo.js"></script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.googletagmanager.com https://cdn.emailjs.com https://static.cloudflareinsights.com https://app.trysoro.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://res.cloudinary.com https://app.trysoro.com data: blob:; connect-src 'self' https://*.supabase.co https://api.emailjs.com https://www.google-analytics.com https://www.mod-files.com https://app.trysoro.com; frame-src https://www.youtube.com https://www.instagram.com https://www.mod-files.com https://www.google.com https://maps.google.com https://app.trysoro.com;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.googletagmanager.com https://cdn.emailjs.com https://static.cloudflareinsights.com https://app.trysoro.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://res.cloudinary.com https://app.trysoro.com data: blob:; connect-src 'self' https://api.cloudinary.com https://*.supabase.co https://api.emailjs.com https://www.google-analytics.com https://www.mod-files.com https://app.trysoro.com; frame-src https://www.youtube.com https://www.instagram.com https://www.mod-files.com https://www.google.com https://maps.google.com https://app.trysoro.com;">
 
 <!-- ═══ SEO META ═══ -->
 <title>Hadzalic Coding 🌐 | Chiptuning, CarPlay & Navigacija — Prijepolje</title>
@@ -79,14 +80,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://res.cloudinary.com">
-<link rel="preload" as="image" href="images/hero-carplay-generated.webp" type="image/webp" media="(min-width: 769px)" fetchpriority="high">
-<link rel="preload" as="image" href="images/hero-mobile-final.webp" type="image/webp" media="(max-width: 768px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/korhex-flex.webp" type="image/webp" fetchpriority="high">
 <link rel="icon" type="image/jpeg" href="https://res.cloudinary.com/dgsgohodv/image/upload/w_64,h_64,c_fill/v1772801234/Hadzalic_Coding-01_gfzvxw.jpg">
 <link rel="apple-touch-icon" href="https://res.cloudinary.com/dgsgohodv/image/upload/w_200,h_200,c_fill/v1772801234/Hadzalic_Coding-01_gfzvxw.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;600;700;800&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Exo+2:wght@400;600;700;800&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="css/variables.css">
 <link rel="stylesheet" href="css/style.css?v=20260531-blogfix">
+<link rel="stylesheet" href="css/korhex.css?v=20261209">
+<script defer src="js/korhex.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
 <!-- ═══ SCHEMA MARKUP — FAQ ═══ -->
@@ -179,13 +181,21 @@
 }
 </script>
 <!-- ═══ GOOGLE ANALYTICS ═══ -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BHX1BJDK8W"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-BHX1BJDK8W');
-  gtag('config', 'AW-18050085750');
+  function enableAnalytics() {
+    if (window.hcAnalyticsLoaded || localStorage.getItem('cookieConsent') !== 'accepted') return;
+    window.hcAnalyticsLoaded = true;
+    window['ga-disable-G-BHX1BJDK8W'] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-BHX1BJDK8W');
+    gtag('config', 'AW-18050085750');
+    var script = document.createElement('script'); script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-BHX1BJDK8W';
+    document.head.appendChild(script);
+  }
+  enableAnalytics();
 </script>
 </head>
 <body>
@@ -336,88 +346,7 @@
 ══════════════════════════════════════════ -->
 <div class="page active" id="page-home">
 
-  <!-- HERO -->
-  <section id="home-hero">
-  <div class="hero-video-bg">
-    <canvas id="heroCanvas"></canvas>
-    <div class="hero-grid-overlay"></div>
-    <div class="hero-light-streak hero-streak-1"></div>
-    <div class="hero-light-streak hero-streak-2"></div>
-    <div class="hero-light-streak hero-streak-3"></div>
-    <div class="hero-vignette"></div>
-  </div>
-    <div class="hero-glow-ring"></div>
-    <div class="hero-eyebrow"><span class="hero-dot"></span><span>Kodiranje automobila</span></div>
-    <h1 class="hero-title">
-      <span class="ht-white"><span class="hl" style="--i:0">Više od vožnje.</span></span>
-      <span class="ht-blue"><span class="hl" style="--i:1">Potpuna kontrola.</span></span>
-    </h1>
-    <p class="hero-sub" data-i18n="heroSub">Otključavamo skrivene mogućnosti vašeg vozila. Pametnije. Sigurnije. Po vašim pravilima.</p>
-    <div class="hero-divider"></div>
-    <div class="hero-car-label">HADZALIC<span>CHIPTUNING</span></div>
-    <div class="hero-actions">
-      <a href="/zakazi" class="hero-action hero-action-primary" data-route="/zakazi">
-        <span>ZAKAŽI TERMIN</span>
-        <span class="ha-icon">→</span>
-      </a>
-      <a href="/usluge" class="hero-action hero-action-secondary" data-route="/usluge">
-        <span>SAZNAJ VIŠE</span>
-        <span class="ha-icon">→</span>
-      </a>
-    </div>
-    <div class="hero-benefits">
-      <div class="hero-benefit"><span class="hb-icon">★</span><span><strong>5+ god.</strong><br>iskustva</span></div>
-      <div class="hero-benefit"><span class="hb-icon">👥</span><span><strong>1000+</strong><br>zadovoljnih klijenata</span></div>
-      <div class="hero-benefit"><span class="hb-icon">✓</span><span><strong>Bezbedno</strong><br>bez rizika za vozilo</span></div>
-    </div>
-    <div class="hero-service-grid">
-      <div class="home-services-intro">
-        <span class="home-services-kicker">USLUGE</span>
-        <h2>Šta možemo<br>za vaš <span>automobil?</span></h2>
-        <span class="home-services-line"></span>
-        <a href="/usluge" data-route="/usluge">PREGLEDAJ SVE USLUGE <span>→</span></a>
-      </div>
-      <a href="/usluge/aktivacija" class="hero-service-card" data-route="/usluge/aktivacija">
-        <span class="hsc-icon">&lt;/&gt;</span>
-        <span class="hsc-title">Kodiranje</span>
-        <span class="hsc-line"></span>
-        <span class="hsc-desc">Aktiviranje i deaktiviranje funkcija prema vašim željama.</span>
-        <span class="hsc-more">SAZNAJ VIŠE -></span>
-      </a>
-      <a href="/usluge/carplay" class="hero-service-card" data-route="/usluge/carplay">
-        <span class="hsc-icon">▯</span>
-        <span class="hsc-title">CarPlay / Android Auto</span>
-        <span class="hsc-line"></span>
-        <span class="hsc-desc">Ugradnja i aktivacija CarPlay i Android Auto sistema.</span>
-        <span class="hsc-more">SAZNAJ VIŠE -></span>
-      </a>
-      <a href="/usluge/chiptuning" class="hero-service-card" data-route="/usluge/chiptuning">
-        <span class="hsc-icon">⌁</span>
-        <span class="hsc-title">Chiptuning</span>
-        <span class="hsc-line"></span>
-        <span class="hsc-desc">Povećanje snage i obrtnog momenta uz sigurno podešavanje.</span>
-        <span class="hsc-more">SAZNAJ VIŠE -></span>
-      </a>
-      <a href="/usluge/navi" class="hero-service-card" data-route="/usluge/navi">
-        <span class="hsc-icon">⌖</span>
-        <span class="hsc-title">Mapa i Navigacija</span>
-        <span class="hsc-line"></span>
-        <span class="hsc-desc">Ažuriranje navigacija i ugradnja najnovijih mapa.</span>
-        <span class="hsc-more">SAZNAJ VIŠE -></span>
-      </a>
-    </div>
-    <div class="stats-bar">
-      <div class="stat-item"><div class="stat-n" data-count="200" data-suffix="+">0</div><div class="stat-l" data-i18n="stat1">Zadovoljnih klijenata</div></div>
-      <div class="stat-item"><div class="stat-n" data-count="50" data-suffix="+">0</div><div class="stat-l" data-i18n="stat2">Podržanih modela</div></div>
-      <div class="stat-item"><div class="stat-n" data-count="2" data-suffix="h">0</div><div class="stat-l" data-i18n="stat3">Brz odgovor</div></div>
-      <div class="stat-item"><div class="stat-n" data-count="100" data-suffix="%">0</div><div class="stat-l" data-i18n="stat4">Garancija kvaliteta</div></div>
-    </div>
-  <div class="tools-bar hero-tools-hidden">
-    <button class="tool-btn" id="openChecker"><span class="tb-icon">⚡</span> <span data-i18n="tool1">Provjeri snagu svog auta</span></button>
-    <button class="tool-btn" id="openCalc"><span class="tb-icon">🔍</span> <span data-i18n="tool2">Koje usluge su moguće za moje auto</span></button>
-    <a href="/usluge/chiptuning" class="tool-btn" data-route="/usluge/chiptuning" data-scroll="fuelCalcWrap"><span class="tb-icon">⛽</span> <span data-i18n="tool3">Izračunaj uštedu goriva</span></a>
-  </div>
-  </section>
+  <!-- @include korhex-home -->
 
   <section class="why-section sr" id="o-nama">
     <div class="why-head">
@@ -433,8 +362,8 @@
       <div class="why-card">
         <span class="why-num">02</span>
         <span class="why-icon why-phone"></span>
-        <h3>Dijagnostika i kodiranje</h3>
-        <p>Brzo, sigurno i precizno kodiranje vašeg vozila.</p>
+        <h3>Provera i dogovor</h3>
+        <p>Proveravamo jedinicu i dogovaramo postupak za vaše vozilo.</p>
       </div>
       <div class="why-card">
         <span class="why-num">03</span>
@@ -1095,6 +1024,8 @@
 <!-- ══════════════════════════════════════════
      BLOG PAGE
 ══════════════════════════════════════════ -->
+<!-- @include korhex-article -->
+
 <div class="page" id="page-blog">
   <div class="page-header">
     <h1>Blog</h1>
@@ -1119,6 +1050,10 @@
       <button class="blog-tag-btn" onclick="filterBlog('savjeti', this)" data-i18n="blogTagTips">Savjeti</button>
       <button class="blog-tag-btn" onclick="filterBlog('novosti', this)" data-i18n="blogTagNews">Novosti</button>
     </div>
+    <a class="kh-blog-feature" href="/blog/korhex-ecu-otkljucavanje-2021" data-route="/blog/korhex-ecu-otkljucavanje-2021">
+      <img src="/images/korhex-flex.webp" width="970" height="1213" alt="Magicmotorsport Flex i KORHEX" loading="lazy">
+      <div><p class="kh-eyebrow">NOVO U RADIONICI · 9. DECEMBAR 2026.</p><h2>Flex + KORHEX: nove mogućnosti za vozila posle 2021.</h2><p>VAG, Mercedes-Benz, Peugeot i druge evropske marke. Saznajte šta donosi nova oprema i kako proveravamo podršku za vaše vozilo.</p><span class="kh-text-link">Pročitaj članak</span></div>
+    </a>
     <div id="soro-blog" data-url="https://hadzalic.co/blog"></div>
     <script>
       (function() {
@@ -1226,7 +1161,7 @@
         [600, 1600, 3200].forEach(function(delay) {
           setTimeout(watchSoroBlog, delay);
         });
-        if (window.location.pathname === '/blog' || window.location.pathname.indexOf('/blog/') === 0) {
+        if ((window.location.pathname === '/blog' || window.location.pathname.indexOf('/blog/') === 0) && !window.location.pathname.replace(/\/+$/, '').endsWith('/korhex-ecu-otkljucavanje-2021')) {
           window.loadSoroBlogWidget();
         }
 
@@ -2723,7 +2658,7 @@ function showPage(pageId, skipScroll) {
   }
   // Update active nav link
   if (navLinks) {
-    var routeMap = {'page-home':'/','page-usluge':'/usluge','page-blog':'/blog','page-kontakt':'/kontakt','page-radovi':'/radovi','page-o-nama':'/o-nama'};
+    var routeMap = {'page-home':'/','page-usluge':'/usluge','page-blog':'/blog','page-korhex-article':'/blog','page-kontakt':'/kontakt','page-radovi':'/radovi','page-o-nama':'/o-nama'};
     navLinks.querySelectorAll('.nav-link').forEach(function(l) {
       l.classList.toggle('active', l.getAttribute('data-route') === (routeMap[pageId] || ''));
     });
@@ -2744,6 +2679,7 @@ function navigateTo(route, pushState) {
     '/': 'page-home',
     '/usluge': 'page-usluge',
     '/blog': 'page-blog',
+    '/blog/korhex-ecu-otkljucavanje-2021': 'page-korhex-article',
     '/kontakt': 'page-kontakt',
     '/radovi': 'page-radovi',
     '/o-nama': 'page-o-nama',
@@ -2776,6 +2712,7 @@ window.addEventListener('popstate', function(e) {
 
 function handleRoute(pushState) {
   var path = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (path === '/blog/korhex-ecu-otkljucavanje-2021') { navigateTo(path, pushState); return; }
   if (path === '/admin') { showHome(false); setTimeout(function(){ if(typeof openAdmin==='function') openAdmin(); }, 300); return; }
 
   function hasSoroArticleSignal() {
@@ -3466,7 +3403,7 @@ document.addEventListener('DOMContentLoaded', function() {
       return;
     }
     var link = e.target.closest('[data-route]');
-    if (!link) return;
+    if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     closeMenu();
     var route = link.getAttribute('data-route');
@@ -3474,7 +3411,7 @@ document.addEventListener('DOMContentLoaded', function() {
     history.pushState({page:route}, '', route);
     handleRoute(false);
     if (scrollTarget) {
-      var delay = route.indexOf('/') !== route.lastIndexOf('/') ? 500 : 150;
+      var delay = route.indexOf('/') !== route.lastIndexOf('/') ? 500 : 350;
       setTimeout(function() {
         var el = document.getElementById(scrollTarget);
         if (el) el.scrollIntoView({behavior:'smooth',block:'start'});
@@ -4036,7 +3973,7 @@ document.addEventListener('DOMContentLoaded', function() {
   <div style="max-width:700px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
     <div style="font-size:0.82rem;color:rgba(255,255,255,0.6);line-height:1.6;flex:1;min-width:200px;">
       <span data-i18n="cookieText">🍪 Koristimo kolačiće za analitiku (Google Analytics) i poboljšanje korisničkog iskustva.</span>
-      <a href="https://policies.google.com/privacy" target="_blank" style="color:#0a84ff;text-decoration:none;white-space:nowrap;" data-i18n="cookiePolicy">Politika privatnosti</a>
+      <a href="/privatnost.html" target="_blank" style="color:#0a84ff;text-decoration:none;white-space:nowrap;" data-i18n="cookiePolicy">Politika privatnosti</a>
     </div>
     <div style="display:flex;gap:10px;flex-shrink:0;pointer-events:all;">
       <button id="cookieRejectBtn" style="padding:10px 20px;background:none;border:1px solid rgba(255,255,255,0.2);border-radius:6px;color:rgba(255,255,255,0.5);font-size:0.82rem;cursor:pointer;pointer-events:all;" data-i18n="cookieReject">Odbij</button>
@@ -4071,6 +4008,7 @@ document.addEventListener('DOMContentLoaded', function() {
       acceptBtn.addEventListener('click', function(e) {
         e.stopPropagation();
         localStorage.setItem('cookieConsent', 'accepted');
+        enableAnalytics();
         hideBanner();
       });
     }
@@ -4181,9 +4119,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     <!-- Login -->
     <div id="adminLogin" style="padding:28px 24px;">
-      <p style="font-size:0.88rem;color:rgba(255,255,255,0.5);margin-bottom:16px;">Unesite lozinku za pristup admin panelu.</p>
-      <div style="display:flex;gap:10px;">
-        <input type="password" id="adminPassInput" placeholder="Lozinka..." style="flex:1;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:8px;color:#fff;padding:11px 14px;font-size:0.9rem;outline:none;" onkeydown="if(event.key==='Enter')checkAdminPass()">
+      <p style="font-size:0.88rem;color:rgba(255,255,255,0.5);margin-bottom:16px;">Prijavite se administratorskim nalogom.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input type="email" id="adminEmailInput" autocomplete="username" aria-label="Administratorski email" placeholder="Email adresa" style="width:100%;padding:11px;margin-bottom:10px;">
+        <input type="password" autocomplete="current-password" id="adminPassInput" placeholder="Lozinka..." style="flex:1;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:8px;color:#fff;padding:11px 14px;font-size:0.9rem;outline:none;" onkeydown="if(event.key==='Enter')checkAdminPass()">
         <button onclick="checkAdminPass()" style="padding:11px 20px;background:linear-gradient(135deg,#0a84ff,#0060cc);border:none;border-radius:8px;color:#fff;font-weight:700;cursor:pointer;">Ulaz</button>
       </div>
       <div id="adminPassErr" style="display:none;margin-top:10px;font-size:0.82rem;color:#ff453a;">Pogresna lozinka.</div>
@@ -4238,15 +4177,15 @@ document.addEventListener('DOMContentLoaded', function() {
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
             <div>
               <label style="font-size:0.72rem;color:rgba(255,255,255,0.4);display:block;margin-bottom:4px;">Pocetak rada</label>
-              <input type="time" id="adminWorkStart" value="09:00" onchange="adminSave()" class="admin-input" title="Trenutno: 09:00">
+              <input type="time" id="adminWorkStart" value="09:00" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" class="admin-input" title="Trenutno: 09:00">
             </div>
             <div>
               <label style="font-size:0.72rem;color:rgba(255,255,255,0.4);display:block;margin-bottom:4px;">Kraj rada</label>
-              <input type="time" id="adminWorkEnd" value="15:00" onchange="adminSave()" class="admin-input" title="Trenutno: 15:00">
+              <input type="time" id="adminWorkEnd" value="15:00" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" class="admin-input" title="Trenutno: 15:00">
             </div>
           </div>
           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-            <input type="checkbox" id="adminForceOnline" onchange="adminSave()" style="accent-color:#30d158;">
+            <input type="checkbox" id="adminForceOnline" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" style="accent-color:#30d158;">
             <span style="font-size:0.85rem;color:rgba(255,255,255,0.7);">Forsiraj status "Dostupan"</span>
           </label>
         </div>
@@ -4257,20 +4196,20 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="admin-card-title" onclick="toggleAdminSection('odmorSection')">Odmor / Odsustvo <span style="float:right;font-size:0.8rem;">&#9660;</span></div>
         <div id="odmorSection" style="display:none;margin-top:12px;">
           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:12px;">
-            <input type="checkbox" id="adminVacation" onchange="adminSave()" style="accent-color:#ff9f0a;">
+            <input type="checkbox" id="adminVacation" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" style="accent-color:#ff9f0a;">
             <span style="font-size:0.85rem;color:rgba(255,255,255,0.7);">Na odmoru (prikazuje se posjetiocima)</span>
           </label>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
             <div>
               <label style="font-size:0.72rem;color:rgba(255,255,255,0.4);display:block;margin-bottom:4px;">Od datuma</label>
-              <input type="date" id="adminVacFrom" onchange="adminSave()" class="admin-input">
+              <input type="date" id="adminVacFrom" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" class="admin-input">
             </div>
             <div>
               <label style="font-size:0.72rem;color:rgba(255,255,255,0.4);display:block;margin-bottom:4px;">Do datuma</label>
-              <input type="date" id="adminVacTo" onchange="adminSave()" class="admin-input">
+              <input type="date" id="adminVacTo" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" class="admin-input">
             </div>
           </div>
-          <input type="text" id="adminVacMsg" placeholder="npr. Dostupan od 20.07.2025." onchange="adminSave()" class="admin-input" style="width:100%;box-sizing:border-box;">
+          <input type="text" id="adminVacMsg" placeholder="npr. Dostupan od 20.07.2025." onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" class="admin-input" style="width:100%;box-sizing:border-box;">
         </div>
       </div>
 
@@ -4279,11 +4218,11 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="admin-card-title" onclick="toggleAdminSection('infoSection')">Info Poruka (ispod tickera) <span style="float:right;font-size:0.8rem;">&#9660;</span></div>
         <div id="infoSection" style="display:none;margin-top:12px;">
           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:10px;">
-            <input type="checkbox" id="adminInfoOn" onchange="adminSave()" style="accent-color:#0a84ff;">
+            <input type="checkbox" id="adminInfoOn" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" style="accent-color:#0a84ff;">
             <span style="font-size:0.85rem;color:rgba(255,255,255,0.7);">Info poruka ukljucena</span>
           </label>
-          <input type="text" id="adminInfoText" placeholder="npr. Radimo subotom do 15h — Trenutno: iskljuceno" onchange="adminSave()" class="admin-input" style="width:100%;box-sizing:border-box;margin-bottom:8px;">
-          <select id="adminInfoColor" onchange="adminSave()" class="admin-input" style="width:100%;box-sizing:border-box;">
+          <input type="text" id="adminInfoText" placeholder="npr. Radimo subotom do 15h — Trenutno: iskljuceno" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" class="admin-input" style="width:100%;box-sizing:border-box;margin-bottom:8px;">
+          <select id="adminInfoColor" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" class="admin-input" style="width:100%;box-sizing:border-box;">
             <option value="blue">Plava (info)</option>
             <option value="green">Zelena (pozitivno)</option>
             <option value="orange">Narandzasta (upozorenje)</option>
@@ -4296,12 +4235,12 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="admin-card-title" onclick="toggleAdminSection('popupSection')">Popup Poruka <span style="float:right;font-size:0.8rem;">&#9660;</span></div>
         <div id="popupSection" style="display:none;margin-top:12px;">
           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:10px;">
-            <input type="checkbox" id="adminPopupOn" onchange="adminSave()" style="accent-color:#0a84ff;">
+            <input type="checkbox" id="adminPopupOn" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" style="accent-color:#0a84ff;">
             <span style="font-size:0.85rem;color:rgba(255,255,255,0.7);">Popup ukljucen</span>
           </label>
-          <input type="text" id="adminPopupTitle" placeholder="Trenutno: nema (popup iskljucen)" onchange="adminSave()" class="admin-input" style="width:100%;box-sizing:border-box;margin-bottom:8px;">
-          <textarea id="adminPopupText" placeholder="Trenutno: nema — upisi tekst koji ce se prikazati" onchange="adminSave()" class="admin-input" rows="3" style="width:100%;box-sizing:border-box;resize:vertical;"></textarea>
-          <input type="text" id="adminPopupBtn" placeholder="Dugme: OK (default)" onchange="adminSave()" class="admin-input" style="width:100%;box-sizing:border-box;margin-top:8px;">
+          <input type="text" id="adminPopupTitle" placeholder="Trenutno: nema (popup iskljucen)" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" class="admin-input" style="width:100%;box-sizing:border-box;margin-bottom:8px;">
+          <textarea id="adminPopupText" placeholder="Trenutno: nema — upisi tekst koji ce se prikazati" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" class="admin-input" rows="3" style="width:100%;box-sizing:border-box;resize:vertical;"></textarea>
+          <input type="text" id="adminPopupBtn" placeholder="Dugme: OK (default)" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" class="admin-input" style="width:100%;box-sizing:border-box;margin-top:8px;">
         </div>
       </div>
 
@@ -4309,7 +4248,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="admin-card">
         <div class="admin-card-title" onclick="toggleAdminSection('heroSection')">Hero Tekst <span style="float:right;font-size:0.8rem;">&#9660;</span></div>
         <div id="heroSection" style="display:none;margin-top:12px;">
-          <input type="text" id="adminHeroSub" placeholder="Trenutno: Profesionalno kodiranje i optimizacija vozila — aktivacija skrivenih funkcija, CarPlay, chiptuning..." onchange="adminSave()" class="admin-input" style="width:100%;box-sizing:border-box;">
+          <input type="text" id="adminHeroSub" placeholder="Trenutno: Profesionalno kodiranje i optimizacija vozila — aktivacija skrivenih funkcija, CarPlay, chiptuning..." onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" class="admin-input" style="width:100%;box-sizing:border-box;">
         </div>
       </div>
 
@@ -4318,12 +4257,12 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="admin-card-title" onclick="toggleAdminSection('bannerSection')">Countdown Banner <span style="float:right;font-size:0.8rem;">&#9660;</span></div>
         <div id="bannerSection" style="display:none;margin-top:12px;">
           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:10px;">
-            <input type="checkbox" id="adminBannerOn" onchange="adminSave()" style="accent-color:#ff6420;">
+            <input type="checkbox" id="adminBannerOn" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" style="accent-color:#ff6420;">
             <span style="font-size:0.85rem;color:rgba(255,255,255,0.7);">Banner ukljucen</span>
           </label>
-          <input type="text" id="adminBannerText" placeholder="Tekst (npr. -20% POPUST na zakazano online)" onchange="adminSave()" class="admin-input" style="width:100%;box-sizing:border-box;margin-bottom:8px;">
+          <input type="text" id="adminBannerText" placeholder="Tekst (npr. -20% POPUST na zakazano online)" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" class="admin-input" style="width:100%;box-sizing:border-box;margin-bottom:8px;">
           <label style="font-size:0.72rem;color:rgba(255,255,255,0.4);display:block;margin-bottom:4px;">Istice:</label>
-          <input type="datetime-local" id="adminBannerDate" onchange="adminSave()" class="admin-input" style="width:100%;box-sizing:border-box;">
+          <input type="datetime-local" id="adminBannerDate" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" class="admin-input" style="width:100%;box-sizing:border-box;">
         </div>
       </div>
 
@@ -4331,7 +4270,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="admin-card">
         <div class="admin-card-title" onclick="toggleAdminSection('tickerSection')">Ticker Poruka <span style="float:right;font-size:0.8rem;">&#9660;</span></div>
         <div id="tickerSection" style="display:none;margin-top:12px;">
-          <input type="text" id="adminTickerMsg" placeholder="Trenutno automatski: Online = Trenutno dostupan... | Offline = Brz odgovor..." onchange="adminSave()" class="admin-input" style="width:100%;box-sizing:border-box;">
+          <input type="text" id="adminTickerMsg" placeholder="Trenutno automatski: Online = Trenutno dostupan... | Offline = Brz odgovor..." onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" class="admin-input" style="width:100%;box-sizing:border-box;">
         </div>
       </div>
 
@@ -4341,15 +4280,15 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="admin-card-title" onclick="toggleAdminSection('igAdminSection')">Instagram Objava <span style="float:right;font-size:0.8rem;">&#9660;</span></div>
         <div id="igAdminSection" style="display:none;margin-top:12px;">
           <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:12px;">
-            <input type="checkbox" id="adminIgOn" onchange="adminSave()" style="accent-color:#e1306c;">
+            <input type="checkbox" id="adminIgOn" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" style="accent-color:#e1306c;">
             <span style="font-size:0.85rem;color:rgba(255,255,255,0.7);">Prikazi Instagram sekciju</span>
           </label>
           <label style="font-size:0.72rem;color:rgba(255,255,255,0.4);display:block;margin-bottom:4px;">URL Instagram objave</label>
-          <input type="text" id="adminIgUrl" placeholder="npr. https://www.instagram.com/p/ABC123xyz/" onchange="adminSave()" class="admin-input" style="width:100%;box-sizing:border-box;margin-bottom:8px;">
+          <input type="text" id="adminIgUrl" placeholder="npr. https://www.instagram.com/p/ABC123xyz/" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" class="admin-input" style="width:100%;box-sizing:border-box;margin-bottom:8px;">
           <label style="font-size:0.72rem;color:rgba(255,255,255,0.4);display:block;margin-bottom:4px;">Naslov sekcije (opciono)</label>
-          <input type="text" id="adminIgTitle" placeholder="Najnovija Objava (default)" onchange="adminSave()" class="admin-input" style="width:100%;box-sizing:border-box;margin-bottom:8px;">
+          <input type="text" id="adminIgTitle" placeholder="Najnovija Objava (default)" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" class="admin-input" style="width:100%;box-sizing:border-box;margin-bottom:8px;">
           <label style="font-size:0.72rem;color:rgba(255,255,255,0.4);display:block;margin-bottom:4px;">Link na Instagram profil</label>
-          <input type="text" id="adminIgProfile" placeholder="https://www.instagram.com/hadzalic_coding/" onchange="adminSave()" class="admin-input" style="width:100%;box-sizing:border-box;">
+          <input type="text" id="adminIgProfile" placeholder="https://www.instagram.com/hadzalic_coding/" onchange="adminSave().catch(function(error){alert('Podešavanja nisu sačuvana. ' + error.message);})" class="admin-input" style="width:100%;box-sizing:border-box;">
           <div style="margin-top:10px;padding:8px 12px;background:rgba(225,48,108,0.08);border:1px solid rgba(225,48,108,0.2);border-radius:7px;font-size:0.73rem;color:rgba(255,255,255,0.4);line-height:1.5;">
             <strong style="color:rgba(225,48,108,0.8);">Kako dobiti URL?</strong> Idi na Instagram objavu → klikni tri tackice (...) → Kopiraj link
           </div>
@@ -4650,7 +4589,7 @@ function applyIgSettings(s) {
   }
 }
 
-var ADMIN_HASH = '568779b08c64ffab503123239f8bb190439c98731f8475fd33d197e8489fe466';
+
 
 // --- CSS for admin ---
 (function(){
@@ -4669,14 +4608,14 @@ function loadCustomDB() {
   return _customDB;
 }
 
-function saveCustomDB(entries) {
+async function saveCustomDB(entries) {
   _customDB = entries || _customDB;
-  localStorage.setItem('hcCustomDB', JSON.stringify(_customDB));
   // Also save to cloud via admin settings
   var s = JSON.parse(localStorage.getItem('adminSettings') || '{}');
   s.customDB = _customDB;
+  await saveSettingsToCloud(s);
+  localStorage.setItem('hcCustomDB', JSON.stringify(_customDB));
   localStorage.setItem('adminSettings', JSON.stringify(s));
-  saveSettingsToCloud(s);
 }
 
 function mergeCustomDB() {
@@ -4803,7 +4742,7 @@ function onChipDbEngineChange() {
   }
 }
 
-function addChipEntry() {
+async function addChipEntry() {
   var brandSel = document.getElementById('chipDbBrand');
   var modelSel = document.getElementById('chipDbModel');
   var engSel = document.getElementById('chipDbEngine');
@@ -4847,7 +4786,8 @@ function addChipEntry() {
   }
 
   _customDB.push({ brand: brand, model: model, engine: engine, ks: ks, nm: nm, sKs: sKs, sNm: sNm });
-  saveCustomDB(_customDB);
+  try { await saveCustomDB(_customDB); }
+  catch (error) { loadCustomDB(); alert('Promena nije sačuvana. ' + error.message); return; }
   mergeCustomDB();
   renderChipEntries();
 
@@ -4870,10 +4810,11 @@ function addChipEntry() {
   setTimeout(function(){ msg.textContent = ''; }, 3000);
 }
 
-function deleteChipEntry(idx) {
+async function deleteChipEntry(idx) {
   loadCustomDB();
   var removed = _customDB.splice(idx, 1)[0];
-  saveCustomDB(_customDB);
+  try { await saveCustomDB(_customDB); }
+  catch (error) { loadCustomDB(); alert('Promena nije sačuvana. ' + error.message); return; }
 
   if (removed && typeof DB !== 'undefined') {
     if (DB[removed.brand] && DB[removed.brand][removed.model]) {
@@ -4914,15 +4855,15 @@ function renderChipEntries() {
 
   var html = '';
   Object.keys(grouped).sort().forEach(function(brand) {
-    html += '<div style="font-size:0.72rem;font-weight:700;color:#0a84ff;margin:8px 0 4px;letter-spacing:1px;">' + brand + '</div>';
+    html += '<div style="font-size:0.72rem;font-weight:700;color:#0a84ff;margin:8px 0 4px;letter-spacing:1px;">' + hcEscape(brand) + '</div>';
     grouped[brand].forEach(function(item) {
       var e = item.entry;
       html += '<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:6px;margin-bottom:4px;">'
         + '<div style="flex:1;">'
-        + '<span style="color:rgba(255,255,255,0.8);font-size:0.78rem;">' + e.model + '</span>'
-        + ' <span style="color:rgba(255,255,255,0.4);font-size:0.72rem;">' + e.engine + '</span>'
+        + '<span style="color:rgba(255,255,255,0.8);font-size:0.78rem;">' + hcEscape(e.model) + '</span>'
+        + ' <span style="color:rgba(255,255,255,0.4);font-size:0.72rem;">' + hcEscape(e.engine) + '</span>'
         + '<div style="font-size:0.65rem;color:rgba(255,255,255,0.3);margin-top:2px;">'
-        + e.ks + ' &rarr; ' + e.sKs + ' KS &nbsp;|&nbsp; ' + e.nm + ' &rarr; ' + e.sNm + ' Nm'
+        + hcEscape(e.ks) + ' &rarr; ' + hcEscape(e.sKs) + ' KS &nbsp;|&nbsp; ' + hcEscape(e.nm) + ' &rarr; ' + hcEscape(e.sNm) + ' Nm'
         + '</div></div>'
         + '<button onclick="deleteChipEntry(' + item.index + ')" style="background:rgba(255,69,58,0.1);border:1px solid rgba(255,69,58,0.25);border-radius:5px;color:#ff453a;font-size:0.65rem;padding:4px 8px;cursor:pointer;flex-shrink:0;">Obriši</button>'
         + '</div>';
@@ -4954,40 +4895,28 @@ window.trackSvc = function(key) {
   // Will be patched after DOMContentLoaded
 })();
 
-// --- Crypto hash ---
-async function hashStr(str) {
-  var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(function(b){return b.toString(16).padStart(2,'0');}).join('');
-}
-
-function openAdmin() {
-  var ov = document.getElementById('adminOverlay');
-  ov.style.display = 'flex';
-  if (sessionStorage.getItem('adminAuth')==='1') {
-    showAdminControls();
-  } else {
-    document.getElementById('adminLogin').style.display = 'block';
-    document.getElementById('adminControls').style.display = 'none';
-    setTimeout(function(){document.getElementById('adminPassInput').focus();},100);
-  }
+// --- Authenticated admin access ---
+async function openAdmin() {
+  document.getElementById('adminOverlay').style.display = 'flex';
+  document.getElementById('adminLogin').style.display = 'block';
+  document.getElementById('adminControls').style.display = 'none';
   document.getElementById('adminPassErr').style.display = 'none';
-  document.getElementById('adminPassInput').value = '';
+  if (await hcIsAdmin()) await showAdminControls();
 }
-
-function closeAdmin() {
-  document.getElementById('adminOverlay').style.display = 'none';
-}
-
+function closeAdmin() { document.getElementById('adminOverlay').style.display = 'none'; }
 async function checkAdminPass() {
-  var pass = document.getElementById('adminPassInput').value;
-  var hash = await hashStr(pass);
-  if (hash === ADMIN_HASH) {
-    sessionStorage.setItem('adminAuth','1');
-    showAdminControls();
-  } else {
-    document.getElementById('adminPassErr').style.display = 'block';
-    document.getElementById('adminPassInput').value = '';
-  }
+  var error = document.getElementById('adminPassErr');
+  var password = document.getElementById('adminPassInput');
+  error.style.display = 'none';
+  try {
+    var db = getSupa();
+    if (!db) throw new Error('Veza nije dostupna. Osvežite stranicu.');
+    var result = await db.auth.signInWithPassword({email: document.getElementById('adminEmailInput').value.trim(), password: password.value});
+    if (result.error) throw new Error('Prijava nije uspela. Proverite email i lozinku.');
+    if (!(await hcIsAdmin())) throw new Error('Ovaj nalog nema administratorski pristup.');
+    await showAdminControls();
+  } catch (e) { error.textContent = e.message; error.style.display = 'block'; }
+  finally { password.value = ''; }
 }
 
 function toggleAdminSection(id) {
@@ -4995,7 +4924,8 @@ function toggleAdminSection(id) {
   el.style.display = (el.style.display === 'none') ? 'block' : 'none';
 }
 
-function showAdminControls() {
+async function showAdminControls() {
+  if (!(await hcRequireAdmin())) return;
   document.getElementById('adminLogin').style.display = 'none';
   document.getElementById('adminControls').style.display = 'block';
 
@@ -5082,28 +5012,33 @@ async function loadCloudStatsIntoPanel() {
     } else {
       refList.innerHTML = refCodes.map(function(r){
         var date = r.created_at ? new Date(r.created_at).toLocaleDateString('sr-Latn') : r.date || '';
-        return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06);"><span style="font-family:monospace;color:#ff9f0a;letter-spacing:2px;">'+r.code+'</span><span style="color:rgba(255,255,255,0.4);">'+date+'</span></div>';
+        return '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06);"><span style="font-family:monospace;color:#ff9f0a;letter-spacing:2px;">'+ hcEscape(r.code) +'</span><span style="color:rgba(255,255,255,0.4);">'+date+'</span></div>';
       }).join('');
     }
   }
 }
 
-window.resetVisits = function() {
-  localStorage.setItem('hcVisits','0');
-  document.getElementById('adminVisitCount').textContent = '0';
-  var db = getSupa();
-  if (db) db.from('site_stats').upsert({id:1, visits:0, updated_at: new Date().toISOString()});
+window.resetVisits = async function() {
+  if (!(await hcRequireAdmin())) return;
+  try {
+    var result = await getSupa().from('site_stats').upsert({id:1, visits:0, updated_at:new Date().toISOString()}).select('id').single();
+    if (result.error) throw result.error;
+    localStorage.setItem('hcVisits','0');
+    document.getElementById('adminVisitCount').textContent = '0';
+  } catch (error) { alert('Brojač nije resetovan. ' + error.message); }
+};
+window.clearRefCodes = async function() {
+  if (!(await hcRequireAdmin())) return;
+  try {
+    var result = await getSupa().from('referral_codes').delete().neq('code','__none__');
+    if (result.error) throw result.error;
+    localStorage.removeItem('hcRefCodes');
+    await loadCloudStatsIntoPanel();
+  } catch (error) { alert('Kodovi nisu obrisani. ' + error.message); }
 };
 
-window.clearRefCodes = function() {
-  localStorage.removeItem('hcRefCodes');
-  document.getElementById('adminRefList').innerHTML = '<div style="color:rgba(255,255,255,0.3);font-style:italic;">Nema generisanih kodova</div>';
-  document.getElementById('adminRefCount').textContent = '0';
-  var db = getSupa();
-  if (db) db.from('referral_codes').delete().neq('code','__none__');
-};
-
-function adminSave() {
+async function adminSave() {
+  if (!(await hcRequireAdmin())) throw new Error("Nema administratorskog pristupa.");
   var s = {
     bannerOn: document.getElementById('adminBannerOn') ? document.getElementById('adminBannerOn').checked : true,
     bannerText: document.getElementById('adminBannerText') ? document.getElementById('adminBannerText').value : '',
@@ -5129,13 +5064,16 @@ function adminSave() {
     igTitle: document.getElementById('adminIgTitle') ? document.getElementById('adminIgTitle').value : '',
     igProfile: document.getElementById('adminIgProfile') ? document.getElementById('adminIgProfile').value : ''
   };
+  s.customDB = loadCustomDB();
+  await saveSettingsToCloud(s);
   localStorage.setItem('adminSettings', JSON.stringify(s));
-  saveSettingsToCloud(s);
   return s;
 }
 
-function adminApply() {
-  var s = adminSave();
+async function adminApply() {
+  var s;
+  try { s = await adminSave(); }
+  catch (error) { alert('Podešavanja nisu sačuvana. ' + error.message); return; }
 
   // --- Banner ---
   var banner = document.getElementById('countdownBanner');
@@ -5146,7 +5084,7 @@ function adminApply() {
       banner.style.display = 'block';
       if (s.bannerText) {
         var cdText = banner.querySelector('.cd-text');
-        if (cdText) cdText.innerHTML = s.bannerText + ' \u2014 ostalo: <span id="cdDays">0</span>d <span id="cdHours">00</span>h <span id="cdMins">00</span>m <span id="cdSecs">00</span>s';
+        if (cdText) cdText.innerHTML = hcEscape(s.bannerText) + ' \u2014 ostalo: <span id="cdDays">0</span>d <span id="cdHours">00</span>h <span id="cdMins">00</span>m <span id="cdSecs">00</span>s';
       }
     }
   }
@@ -5221,8 +5159,8 @@ function showAdminPopup(s) {
   var inner = document.createElement('div');
   inner.style.cssText = 'max-width:400px;width:100%;background:#0d1b2e;border:1px solid rgba(10,132,255,0.3);border-radius:14px;padding:32px 28px;text-align:center;';
   inner.innerHTML = '<div style="font-size:2rem;margin-bottom:12px;">\uD83D\uDCE2</div>'
-    + '<div style="font-family:Rajdhani,sans-serif;font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:10px;">' + (s.popupTitle||'') + '</div>'
-    + '<div style="font-size:0.9rem;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:22px;">' + (s.popupText||'') + '</div>';
+    + '<div style="font-family:Rajdhani,sans-serif;font-size:1.4rem;font-weight:700;color:#fff;margin-bottom:10px;">' + hcEscape((s.popupTitle||'')) + '</div>'
+    + '<div style="font-size:0.9rem;color:rgba(255,255,255,0.6);line-height:1.6;margin-bottom:22px;">' + hcEscape((s.popupText||'')) + '</div>';
   inner.appendChild(btn);
   div.appendChild(inner);
   document.body.appendChild(div);
@@ -5694,6 +5632,8 @@ async function doLogout() {
   var auth = getAuth();
   if (auth) await auth.signOut();
   _authUser = null;
+  _profileUser = null;
+  hcCloseAdmin();
   var navBtn = document.getElementById('navAccount');
   var navLabel = document.getElementById('navAccountLabel');
   if (typeof updateNavAvatar === 'function') updateNavAvatar(null, null);
@@ -5748,16 +5688,17 @@ var ROLE_LABELS = {
 };
 
 async function loadUsersFromCloud() {
+  if (!(await hcRequireAdmin())) return;
   var db = getSupa();
   if (!db) return;
   var list = document.getElementById('adminUserList');
   if (list) list.innerHTML = '<div style="color:rgba(255,255,255,0.3);font-size:0.82rem;padding:8px;">Ucitavam korisnike...</div>';
 
   try {
-    var result = await db.rpc('get_users_with_email');
+    var result = await db.rpc('hc_get_users');
     if (result.error) {
       // fallback bez emaila
-      var r2 = await db.from('profiles').select('id, full_name, phone, role, created_at').order('created_at', {ascending: false});
+      var r2 = await db.from('profiles').select('id, full_name, phone, role, points, newsletter, created_at').order('created_at', {ascending: false});
       if (r2.error) throw r2.error;
       _allUsers = r2.data || [];
     } else {
@@ -5766,7 +5707,7 @@ async function loadUsersFromCloud() {
     document.getElementById('adminUserCount').textContent = _allUsers.length;
     renderUsers(_allUsers);
   } catch(e) {
-    if (list) list.innerHTML = '<div style="color:#ff453a;font-size:0.82rem;padding:8px;">Greska: ' + e.message + '</div>';
+    if (list) list.innerHTML = '<div style="color:#ff453a;font-size:0.82rem;padding:8px;">Greska: ' + hcEscape(e.message) + '</div>';
   }
 }
 
@@ -5782,20 +5723,20 @@ function renderUsers(users) {
     var initial = name.charAt(0).toUpperCase();
     var role = u.role || 'novi';
     var date = u.created_at ? new Date(u.created_at).toLocaleDateString('sr-Latn') : '';
-    return '<div class="user-card" id="ucard-' + u.id + '">'
-      + '<div class="user-avatar-sm">' + initial + '</div>'
+    return '<div class="user-card" id="ucard-' + hcEscape(u.id) + '">'
+      + '<div class="user-avatar-sm">' + hcEscape(initial) + '</div>'
       + '<div class="user-info">'
-      + '<div class="user-name">' + name + '</div>'
-      + '<div class="user-email" style="color:rgba(255,255,255,0.4);font-size:0.75rem;">' + (u.email || '') + '</div>'
-      + '<div style="font-size:0.65rem;color:rgba(255,255,255,0.25);">' + (u.phone ? u.phone + ' &bull; ' : '') + date + (u.newsletter ? ' <span style="color:#30d158;">&#9679; newsletter</span>' : '') + '</div>'
+      + '<div class="user-name">' + hcEscape(name) + '</div>'
+      + '<div class="user-email" style="color:rgba(255,255,255,0.4);font-size:0.75rem;">' + hcEscape((u.email || '')) + '</div>'
+      + '<div style="font-size:0.65rem;color:rgba(255,255,255,0.25);">' + (u.phone ? hcEscape(u.phone) + ' &bull; ' : '') + date + (u.newsletter ? ' <span style="color:#30d158;">&#9679; newsletter</span>' : '') + '</div>'
       + '</div>'
-      + '<select class="user-role-select" id="urole-' + u.id + '">'
+      + '<select class="user-role-select" id="urole-' + hcEscape(u.id) + '">'
       + Object.keys(ROLE_LABELS).map(function(r) {
           return '<option value="' + r + '"' + (r === role ? ' selected' : '') + '>' + ROLE_LABELS[r] + '</option>';
         }).join('')
       + '</select>'
-      + '<button class="user-save-btn" onclick="saveUserRole(\"' + u.id + '\")">Sacuvaj</button>'
-      + '<button class="user-reset-btn" onclick="resetUserPassword(\\"' + u.id + '\\")" title="Posalji reset lozinke" style="margin-left:6px;padding:5px 10px;background:rgba(255,159,10,0.15);border:1px solid rgba(255,159,10,0.4);border-radius:6px;color:#ff9f0a;font-size:0.72rem;font-weight:600;cursor:pointer;">Reset sifre</button>'
+      + '<button class="user-save-btn" data-hc-action="saveUserRole" data-id="' + hcEscape(u.id) + '">Sacuvaj</button>'
+      + '<button class="user-reset-btn" data-hc-action="resetUserPassword" data-id="' + hcEscape(u.id) + '" title="Posalji reset lozinke" style="margin-left:6px;padding:5px 10px;background:rgba(255,159,10,0.15);border:1px solid rgba(255,159,10,0.4);border-radius:6px;color:#ff9f0a;font-size:0.72rem;font-weight:600;cursor:pointer;">Reset sifre</button>'
       + '</div>';
   }).join('');
 }
@@ -5812,6 +5753,7 @@ window.filterUsers = function() {
 };
 
 window.saveUserRole = async function(userId) {
+  if (!(await hcRequireAdmin())) return;
   var select = document.getElementById('urole-' + userId);
   var btn = select && select.parentElement && select.parentElement.querySelector('.user-save-btn');
   if (!select) return;
@@ -5823,22 +5765,9 @@ window.saveUserRole = async function(userId) {
   var saved = false;
   var errMsg = '';
 
-  // Pokusaj 1: RPC funkcija (bypass RLS)
   var r = await db.rpc('update_user_role', { target_id: userId, new_role: newRole });
-  if (!r.error) {
-    saved = true;
-  } else {
-    console.warn('RPC update_user_role greska:', JSON.stringify(r.error), '— pokusavam direktan update...');
-    errMsg = JSON.stringify(r.error);
-    // Pokusaj 2: direktan update profiles tabele
-    var r2 = await db.from('profiles').update({ role: newRole, updated_at: new Date().toISOString() }).eq('id', userId);
-    if (!r2.error) {
-      saved = true;
-    } else {
-      console.error('Direktan update takodje nije uspio:', JSON.stringify(r2.error));
-      errMsg += '\nDirektno: ' + JSON.stringify(r2.error);
-    }
-  }
+  saved = !r.error;
+  if (r.error) errMsg = r.error.message;
 
   if (saved) {
     // Verifikacija — procitaj rolu iz baze da potvrdimo
@@ -5861,7 +5790,7 @@ window.saveUserRole = async function(userId) {
         btn.style.color = '#ff9f0a';
         btn.disabled = false;
       }
-      alert('Rola se nije sačuvala u bazi.\nAko problem ostaje, pokreni SQL u Supabase:\n\nCREATE OR REPLACE FUNCTION update_user_role(target_id uuid, new_role text)\nRETURNS void LANGUAGE plpgsql SECURITY DEFINER AS $$\nBEGIN UPDATE profiles SET role=new_role, updated_at=now() WHERE id=target_id; END; $$;');
+      alert('Rola nije sačuvana. Proverite serverska prava pristupa.');
     }
   } else {
     if (btn) {
@@ -5869,11 +5798,12 @@ window.saveUserRole = async function(userId) {
       btn.style.color = '#ff453a';
       btn.disabled = false;
     }
-    alert('Greska pri snimanju role.\n\nDetalji:\n' + errMsg + '\n\nRjesenje: otvori Supabase SQL Editor i pokreni CREATE OR REPLACE FUNCTION update_user_role...');
+    alert('Greška pri čuvanju uloge: ' + errMsg);
   }
 };
 
 window.resetUserPassword = async function(userId) {
+  if (!(await hcRequireAdmin())) return;
   var u = _allUsers && _allUsers.find(function(x){ return x.id === userId; });
   if (!u || !u.email) {
     alert('Greska: email korisnika nije dostupan. Osvjezi listu i pokusaj ponovo.');
@@ -5898,7 +5828,7 @@ window.populatePointsSelect = function() {
   if (!sel || !_allUsers.length) return;
   sel.innerHTML = '<option value="">-- Odaberi musteriju --</option>'
     + _allUsers.map(function(u) {
-        return '<option value="' + u.id + '" data-pts="' + (u.points || 0) + '">' + (u.full_name || u.email || 'Korisnik') + ' (' + (u.points || 0) + ' poena)</option>';
+        return '<option value="' + hcEscape(u.id) + '" data-pts="' + (u.points || 0) + '">' + hcEscape((u.full_name || u.email || 'Korisnik')) + ' (' + (u.points || 0) + ' poena)</option>';
       }).join('');
   sel.onchange = function() {
     var opt = sel.options[sel.selectedIndex];
@@ -5909,6 +5839,7 @@ window.populatePointsSelect = function() {
 };
 
 window.addPoints = async function(sign) {
+  if (!(await hcRequireAdmin())) return;
   var sel = document.getElementById('pointsUserSelect');
   var amtEl = document.getElementById('pointsAmount');
   var msg = document.getElementById('pointsAdminMsg');
@@ -5976,6 +5907,7 @@ document.addEventListener('click', function(e) {
 var _dashLoaded = false;
 
 async function loadDashboard() {
+  if (!(await hcRequireAdmin())) return;
   var db = getSupa();
   if (!db) return;
 
@@ -6004,7 +5936,7 @@ async function loadDashboard() {
     var roleHtml = Object.keys(roleCounts).sort(function(a,b){return roleCounts[b]-roleCounts[a];}).map(function(r) {
       var pct = Math.round(roleCounts[r]/total*100);
       return '<div class="dash-bar-row">'
-        + '<div class="dash-bar-label">' + r.charAt(0).toUpperCase()+r.slice(1) + '</div>'
+        + '<div class="dash-bar-label">' + hcEscape(r.charAt(0).toUpperCase()+r.slice(1)) + '</div>'
         + '<div class="dash-bar-track"><div class="dash-bar-fill" style="width:'+pct+'%;background:'+( roleColors[r]||'#0a84ff')+'"></div></div>'
         + '<div class="dash-bar-val">'+roleCounts[r]+'</div>'
         + '</div>';
@@ -6025,9 +5957,9 @@ async function loadDashboard() {
         var rColor = roleColors[role] || '#8e8e93';
         var date = u.created_at ? new Date(u.created_at).toLocaleDateString('sr-Latn') : '';
         return '<div class="dash-user-row">'
-          + '<div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#0a84ff,#0060cc);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:#fff;flex-shrink:0;">'+ name.charAt(0).toUpperCase() +'</div>'
-          + '<div style="flex:1;"><div style="font-size:0.8rem;color:#fff;">'+name+'</div><div style="font-size:0.68rem;color:rgba(255,255,255,0.35);">'+date+'</div></div>'
-          + '<div style="font-size:0.68rem;font-weight:700;color:'+rColor+';">'+role.toUpperCase()+'</div>'
+          + '<div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#0a84ff,#0060cc);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:#fff;flex-shrink:0;">'+ hcEscape(name.charAt(0).toUpperCase()) +'</div>'
+          + '<div style="flex:1;"><div style="font-size:0.8rem;color:#fff;">'+ hcEscape(name) +'</div><div style="font-size:0.68rem;color:rgba(255,255,255,0.35);">'+date+'</div></div>'
+          + '<div style="font-size:0.68rem;font-weight:700;color:'+rColor+';">'+ hcEscape(role.toUpperCase()) +'</div>'
           + '</div>';
       }).join('');
     }
@@ -6047,7 +5979,7 @@ async function loadDashboard() {
       svcEl.innerHTML = sorted.map(function(k,i) {
         var pct = Math.round(clicks[k]/maxClicks*100);
         return '<div class="dash-bar-row">'
-          + '<div class="dash-bar-label">'+(svcNames[k]||k)+'</div>'
+          + '<div class="dash-bar-label">'+ hcEscape((svcNames[k]||k)) +'</div>'
           + '<div class="dash-bar-track"><div class="dash-bar-fill" style="width:'+pct+'%;background:'+(svcColors[i%svcColors.length])+'"></div></div>'
           + '<div class="dash-bar-val">'+clicks[k]+'</div>'
           + '</div>';
@@ -6154,7 +6086,7 @@ function loadProfileData(user) {
       // Avatar
       var av = document.getElementById('profileAvatar');
       if (av && r.data.avatar_url) {
-        av.innerHTML = '<img src="'+r.data.avatar_url+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
+        av.innerHTML = '<img src="'+ hcImageUrl(r.data.avatar_url) +'" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
       } else if (av) {
         av.textContent = name.charAt(0).toUpperCase();
       }
@@ -6303,7 +6235,7 @@ async function uploadGalleryImage() {
   try {
     var resp = await fetch('https://api.cloudinary.com/v1_1/dgsgohodv/image/upload', { method: 'POST', body: fd });
     var data = await resp.json();
-    if (!data.secure_url) throw new Error('Upload failed');
+    if (!resp.ok || !data.secure_url || !hcSafeUrl(data.secure_url, true)) throw new Error('Upload failed');
 
     var caption = document.getElementById('galleryCaption').value.trim();
     var meta = _profileUser.user_metadata || {};
@@ -6340,6 +6272,7 @@ async function loadMyUploads() {
   if (!el) return;
 
   var r = await db.from('gallery').select('image_url, caption, status, created_at').eq('user_id', _profileUser.id).order('created_at', {ascending:false}).limit(5);
+  if (r.error) { el.textContent = 'Učitavanje nije uspelo. Pokušajte ponovo.'; return; }
   var items = r.data || [];
   if (items.length === 0) { el.innerHTML = '<div style="font-size:0.75rem;color:rgba(255,255,255,0.2);text-align:center;padding:8px;">Nemas uploadovanih slika</div>'; return; }
 
@@ -6350,9 +6283,9 @@ async function loadMyUploads() {
       var sc = statusColor[item.status]||'#8e8e93';
       var sl = statusLabel[item.status]||item.status;
       return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);">'
-        + '<img src="'+item.image_url+'" style="width:40px;height:40px;border-radius:6px;object-fit:cover;flex-shrink:0;">'
-        + '<div style="flex:1;min-width:0;"><div style="font-size:0.78rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+(item.caption||'Bez opisa')+'</div></div>'
-        + '<div style="font-size:0.68rem;font-weight:700;color:'+sc+';flex-shrink:0;">'+sl+'</div>'
+        + '<img src="'+ hcImageUrl(item.image_url) +'" style="width:40px;height:40px;border-radius:6px;object-fit:cover;flex-shrink:0;">'
+        + '<div style="flex:1;min-width:0;"><div style="font-size:0.78rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+ hcEscape((item.caption||'Bez opisa')) +'</div></div>'
+        + '<div style="font-size:0.68rem;font-weight:700;color:'+sc+';flex-shrink:0;">'+hcEscape(sl)+'</div>'
         + '</div>';
     }).join('');
 }
@@ -6362,6 +6295,7 @@ async function loadMyUploads() {
 <script>
 // === ADMIN REVIEWS ===
 async function loadAdminReviews(status) {
+  if (!(await hcRequireAdmin())) return;
   var db = getSupa();
   if (!db) return;
   status = status || 'pending';
@@ -6370,6 +6304,7 @@ async function loadAdminReviews(status) {
   el.innerHTML = '<div style="color:rgba(255,255,255,0.3);font-size:0.78rem;">Ucitavanje...</div>';
 
   var r = await db.from('reviews').select('*').eq('status', status).order('created_at', {ascending:false});
+  if (r.error) { el.textContent = 'Učitavanje nije uspelo. Pokušajte ponovo.'; return; }
   var items = r.data || [];
 
   if (items.length === 0) {
@@ -6383,29 +6318,32 @@ async function loadAdminReviews(status) {
     var date = item.created_at ? new Date(item.created_at).toLocaleDateString('sr-Latn') : '';
     return '<div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:10px;margin-bottom:8px;">'
       + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">'
-      + '<span style="font-weight:700;color:#fff;font-size:0.82rem;">'+item.full_name+'</span>'
+      + '<span style="font-weight:700;color:#fff;font-size:0.82rem;">'+ hcEscape(item.full_name) +'</span>'
       + '<span style="color:rgba(255,255,255,0.3);font-size:0.68rem;">'+date+'</span>'
       + '</div>'
       + '<div style="color:#ffd60a;font-size:0.85rem;margin-bottom:4px;">'+stars+'</div>'
-      + '<div style="color:rgba(255,255,255,0.6);font-size:0.78rem;margin-bottom:8px;line-height:1.4;">'+item.content+'</div>'
+      + '<div style="color:rgba(255,255,255,0.6);font-size:0.78rem;margin-bottom:8px;line-height:1.4;">'+ hcEscape(item.content) +'</div>'
       + (status === 'pending' ? '<div style="display:flex;gap:6px;">'
-        + '<button onclick="moderateReview(\"'+item.id+'\",\"approved\")" style="flex:1;padding:5px;background:rgba(48,209,88,0.15);border:1px solid rgba(48,209,88,0.3);border-radius:6px;color:#30d158;font-size:0.72rem;cursor:pointer;">Odobri</button>'
-        + '<button onclick="moderateReview(\"'+item.id+'\",\"rejected\")" style="flex:1;padding:5px;background:rgba(255,69,58,0.1);border:1px solid rgba(255,69,58,0.2);border-radius:6px;color:#ff453a;font-size:0.72rem;cursor:pointer;">Odbij</button>'
+        + '<button data-hc-action="moderateReview" data-id="' + hcEscape(item.id) + '" data-status="approved" style="flex:1;padding:5px;background:rgba(48,209,88,0.15);border:1px solid rgba(48,209,88,0.3);border-radius:6px;color:#30d158;font-size:0.72rem;cursor:pointer;">Odobri</button>'
+        + '<button data-hc-action="moderateReview" data-id="' + hcEscape(item.id) + '" data-status="rejected" style="flex:1;padding:5px;background:rgba(255,69,58,0.1);border:1px solid rgba(255,69,58,0.2);border-radius:6px;color:#ff453a;font-size:0.72rem;cursor:pointer;">Odbij</button>'
         + '</div>' : '')
       + '</div>';
   }).join('');
 }
 
 async function moderateReview(id, status) {
+  if (!(await hcRequireAdmin())) return;
   var db = getSupa();
   if (!db) return;
-  await db.from('reviews').update({status: status}).eq('id', id);
+  var mutation = await db.from('reviews').update({status: status}).eq('id', id).select('id').single();
+  if (mutation.error) { alert('Promena nije sačuvana: ' + mutation.error.message); return; }
   loadAdminReviews('pending');
   checkAdminBadges();
 }
 
 // === ADMIN GALLERY ===
 async function loadAdminGallery(status) {
+  if (!(await hcRequireAdmin())) return;
   var db = getSupa();
   if (!db) return;
   status = status || 'pending';
@@ -6414,6 +6352,7 @@ async function loadAdminGallery(status) {
   el.innerHTML = '<div style="color:rgba(255,255,255,0.3);font-size:0.78rem;">Ucitavanje...</div>';
 
   var r = await db.from('gallery').select('*').eq('status', status).order('created_at', {ascending:false});
+  if (r.error) { el.textContent = 'Učitavanje nije uspelo. Pokušajte ponovo.'; return; }
   var items = r.data || [];
 
   if (items.length === 0) {
@@ -6424,29 +6363,32 @@ async function loadAdminGallery(status) {
   el.innerHTML = items.map(function(item) {
     var date = item.created_at ? new Date(item.created_at).toLocaleDateString('sr-Latn') : '';
     return '<div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:10px;margin-bottom:8px;">'
-      + '<img src="'+item.image_url+'" style="width:100%;border-radius:8px;max-height:140px;object-fit:cover;margin-bottom:8px;">'
+      + '<img src="'+ hcImageUrl(item.image_url) +'" style="width:100%;border-radius:8px;max-height:140px;object-fit:cover;margin-bottom:8px;">'
       + '<div style="display:flex;justify-content:space-between;margin-bottom:4px;">'
-      + '<span style="font-weight:700;color:#fff;font-size:0.82rem;">'+item.full_name+'</span>'
+      + '<span style="font-weight:700;color:#fff;font-size:0.82rem;">'+ hcEscape(item.full_name) +'</span>'
       + '<span style="color:rgba(255,255,255,0.3);font-size:0.68rem;">'+date+'</span>'
       + '</div>'
-      + (item.caption ? '<div style="color:rgba(255,255,255,0.5);font-size:0.75rem;margin-bottom:8px;">'+item.caption+'</div>' : '')
+      + (item.caption ? '<div style="color:rgba(255,255,255,0.5);font-size:0.75rem;margin-bottom:8px;">'+ hcEscape(item.caption) +'</div>' : '')
       + (status === 'pending' ? '<div style="display:flex;gap:6px;">'
-        + '<button onclick="moderateGallery(\"'+item.id+'\",\"approved\")" style="flex:1;padding:5px;background:rgba(48,209,88,0.15);border:1px solid rgba(48,209,88,0.3);border-radius:6px;color:#30d158;font-size:0.72rem;cursor:pointer;">Odobri</button>'
-        + '<button onclick="moderateGallery(\"'+item.id+'\",\"rejected\")" style="flex:1;padding:5px;background:rgba(255,69,58,0.1);border:1px solid rgba(255,69,58,0.2);border-radius:6px;color:#ff453a;font-size:0.72rem;cursor:pointer;">Odbij</button>'
+        + '<button data-hc-action="moderateGallery" data-id="' + hcEscape(item.id) + '" data-status="approved" style="flex:1;padding:5px;background:rgba(48,209,88,0.15);border:1px solid rgba(48,209,88,0.3);border-radius:6px;color:#30d158;font-size:0.72rem;cursor:pointer;">Odobri</button>'
+        + '<button data-hc-action="moderateGallery" data-id="' + hcEscape(item.id) + '" data-status="rejected" style="flex:1;padding:5px;background:rgba(255,69,58,0.1);border:1px solid rgba(255,69,58,0.2);border-radius:6px;color:#ff453a;font-size:0.72rem;cursor:pointer;">Odbij</button>'
         + '</div>' : '')
       + '</div>';
   }).join('');
 }
 
 async function moderateGallery(id, status) {
+  if (!(await hcRequireAdmin())) return;
   var db = getSupa();
   if (!db) return;
-  await db.from('gallery').update({status: status}).eq('id', id);
+  var mutation = await db.from('gallery').update({status: status}).eq('id', id).select('id').single();
+  if (mutation.error) { alert('Promena nije sačuvana: ' + mutation.error.message); return; }
   loadAdminGallery('pending');
   checkAdminBadges();
 }
 
 async function checkAdminBadges() {
+  if (!(await hcRequireAdmin())) return;
   var db = getSupa();
   if (!db) return;
   var rr = await db.from('reviews').select('id', {count:'exact',head:true}).eq('status','pending');
@@ -6493,16 +6435,17 @@ async function uploadAvatar(input) {
   try {
     var resp = await fetch('https://api.cloudinary.com/v1_1/dgsgohodv/image/upload', {method:'POST', body:fd});
     var data = await resp.json();
-    if (!data.secure_url) throw new Error('Upload failed');
+    if (!resp.ok || !data.secure_url || !hcSafeUrl(data.secure_url, true)) throw new Error('Upload failed');
 
     var db = getSupa();
     if (db) {
-      await db.from('profiles').update({avatar_url: data.secure_url, updated_at: new Date().toISOString()}).eq('id', _profileUser.id);
-    }
+      var savedAvatar = await db.from('profiles').update({avatar_url: data.secure_url, updated_at: new Date().toISOString()}).eq('id', _profileUser.id);
+      if (savedAvatar.error) throw savedAvatar.error;
+    } else { throw new Error('Veza nije dostupna'); }
 
     // Update profile avatar
     if (av) {
-      av.innerHTML = '<img src="'+data.secure_url+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
+      av.innerHTML = '<img src="'+ hcImageUrl(data.secure_url) +'" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">';
       av.style.opacity = '1';
     }
     // Update nav avatar
@@ -6526,9 +6469,9 @@ function updateNavAvatar(imgUrl, letter) {
   var dot = '<div class="nav-acc-dot" id="navAccDot"></div>';
 
   if (imgUrl) {
-    navAv.innerHTML = '<img src="'+imgUrl+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">' + dot;
+    navAv.innerHTML = '<img src="'+ hcImageUrl(imgUrl) +'" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">' + dot;
   } else if (letter) {
-    navAv.innerHTML = letter.charAt(0).toUpperCase() + dot;
+    navAv.innerHTML = hcEscape(letter.charAt(0).toUpperCase()) + dot;
   } else {
     navAv.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>' + dot;
   }
@@ -6618,17 +6561,17 @@ function renderBlog() {
   grid.innerHTML = posts.map(function(p) {
     var emoji = tagEmoji[p.tag] || tagEmoji.default;
     var imgHtml = p.cover_url
-      ? '<img class="blog-card-img" src="'+p.cover_url+'" alt="'+p.title+'" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;blog-card-img-placeholder&quot;>'+emoji+'</div>\'">'
+      ? '<img class="blog-card-img" src="'+ hcImageUrl(p.cover_url) +'" alt="'+ hcEscape(p.title) +'" loading="lazy" onerror="this.outerHTML=\'<div class=&quot;blog-card-img-placeholder&quot;>'+emoji+'</div>\'">'
       : '<div class="blog-card-img-placeholder">'+emoji+'</div>';
     var date = p.created_at ? new Date(p.created_at).toLocaleDateString('sr-Latn', {day:'numeric', month:'long', year:'numeric'}) : '';
     var tagLabel = tagLabels[p.tag] || (p.tag||'novosti').charAt(0).toUpperCase()+(p.tag||'novosti').slice(1);
     var readTime = Math.max(1, Math.ceil(((p.content||'').replace(/<[^>]*>/g,'').split(/\s+/).length) / 200));
-    return '<div class="blog-card" onclick="openBlogPost(\'' + p.id + '\')">'
+    return '<div class="blog-card" data-hc-action="openBlogPost" data-id="' + hcEscape(p.id) + '">'
       + imgHtml
       + '<div class="blog-card-body">'
-      + '<div class="blog-card-tag">'+tagLabel+'</div>'
-      + '<div class="blog-card-title">'+p.title+'</div>'
-      + '<div class="blog-card-excerpt">'+(p.excerpt||'')+'</div>'
+      + '<div class="blog-card-tag">'+hcEscape(tagLabel)+'</div>'
+      + '<div class="blog-card-title">'+ hcEscape(p.title) +'</div>'
+      + '<div class="blog-card-excerpt">'+ hcEscape((p.excerpt||'')) +'</div>'
       + '<div class="blog-card-footer">'
       + '<span class="blog-card-date">'+date+'</span>'
       + '<span class="blog-reading-time">'+readTime+' min</span>'
@@ -6646,7 +6589,7 @@ function openBlogPost(id) {
   var coverEl = document.getElementById('blogModalCover');
   if (coverEl) {
     coverEl.innerHTML = p.cover_url
-      ? '<img class="blog-modal-cover" src="'+p.cover_url+'" alt="'+p.title+'">'
+      ? '<img class="blog-modal-cover" src="'+ hcImageUrl(p.cover_url) +'" alt="'+ hcEscape(p.title) +'">'
       : '<div class="blog-modal-cover-placeholder">'+emoji+'</div>';
   }
   var tagLabel = tagLabels[p.tag] || (p.tag||'novosti').charAt(0).toUpperCase()+(p.tag||'novosti').slice(1);
@@ -6654,14 +6597,24 @@ function openBlogPost(id) {
   document.getElementById('blogModalTag').textContent = tagLabel;
   document.getElementById('blogModalTitle').textContent = p.title;
   document.getElementById('blogModalMeta').textContent = date;
-  document.getElementById('blogModalContent').innerHTML = p.content || '';
+  document.getElementById('blogModalContent').innerHTML = hcSanitizeHTML(p.content);
   // Add share buttons
   var shareWrap = document.getElementById('blogShareBtns');
   if (shareWrap) {
     var url = window.location.origin + '/blog/' + (p.slug || p.title.replace(/\s+/g, '-').toLowerCase());
-    shareWrap.innerHTML = '<button onclick="event.stopPropagation();window.open(\'https://wa.me/?text='+encodeURIComponent(p.title+' '+url)+'\',\'_blank\')">WhatsApp</button>'
-      + '<button onclick="event.stopPropagation();window.open(\'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url)+'\',\'_blank\')">Facebook</button>'
-      + '<button onclick="event.stopPropagation();navigator.clipboard.writeText(\''+url+'\');this.textContent=\'Kopirano!\'">Kopiraj link</button>';
+    shareWrap.replaceChildren();
+    [['WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(p.title + ' ' + url)],
+      ['Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url)]].forEach(function(item) {
+      var link = document.createElement('a');
+      link.textContent = item[0]; link.href = item[1]; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      shareWrap.appendChild(link);
+    });
+    var copy = document.createElement('button'); copy.textContent = 'Kopiraj link';
+    copy.addEventListener('click', async function() {
+      try { await navigator.clipboard.writeText(url); copy.textContent = 'Kopirano!'; }
+      catch (_) { copy.textContent = 'Kopiranje nije uspelo'; }
+    });
+    shareWrap.appendChild(copy);
   }
   // Add reading time to modal meta
   var readTime = Math.max(1, Math.ceil(((p.content||'').replace(/<[^>]*>/g,'').split(/\s+/).length) / 200));
@@ -6685,6 +6638,7 @@ async function loadBlogComments(postId) {
   var db = getSupa();
   if (!db) return;
   var r = await db.from('blog_comments').select('*').eq('post_id', postId).order('created_at', {ascending:true});
+  if (r.error) { listEl.textContent = 'Komentari trenutno nisu dostupni.'; return; }
   var comments = r.data || [];
   if (comments.length === 0) {
     listEl.innerHTML = '<div style="color:rgba(255,255,255,0.2);font-size:0.78rem;padding:4px 0;margin-bottom:12px;">' + _t('blogNoComments') + '</div>';
@@ -6694,10 +6648,10 @@ async function loadBlogComments(postId) {
       var initial = name.charAt(0).toUpperCase();
       var date = c.created_at ? new Date(c.created_at).toLocaleDateString('sr-Latn', {day:'numeric', month:'short'}) : '';
       return '<div class="blog-comment-item">'
-        + '<div class="blog-comment-av">'+initial+'</div>'
+        + '<div class="blog-comment-av">'+ hcEscape(initial) +'</div>'
         + '<div class="blog-comment-body">'
-        + '<div class="blog-comment-name">'+name+'</div>'
-        + '<div class="blog-comment-text">'+c.content+'</div>'
+        + '<div class="blog-comment-name">'+ hcEscape(name) +'</div>'
+        + '<div class="blog-comment-text">'+ hcEscape(c.content) +'</div>'
         + '<div class="blog-comment-date">'+date+'</div>'
         + '</div></div>';
     }).join('');
@@ -6738,6 +6692,7 @@ async function submitBlogComment() {
 }
 
 async function insertBlogImages(input) {
+  if (!(await hcRequireAdmin())) return;
   if (!input.files || !input.files.length) return;
   var status = document.getElementById('blogImgStatus');
   var textarea = document.getElementById('blogAdminContent');
@@ -6750,7 +6705,7 @@ async function insertBlogImages(input) {
     try {
       var resp = await fetch('https://api.cloudinary.com/v1_1/dgsgohodv/image/upload', {method:'POST', body:fd});
       var data = await resp.json();
-      if (data.secure_url) urls.push(data.secure_url);
+      if (resp.ok && data.secure_url && hcSafeUrl(data.secure_url, true)) urls.push(data.secure_url);
     } catch(e) {}
   }
   if (textarea && urls.length) {
@@ -6798,6 +6753,7 @@ function previewBlogCover(input) {
 }
 
 async function saveBlogPost(status) {
+  if (!(await hcRequireAdmin())) return;
   var db = getSupa();
   if (!db) return;
   var msg = document.getElementById('blogAdminMsg');
@@ -6816,8 +6772,9 @@ async function saveBlogPost(status) {
     try {
       var resp = await fetch('https://api.cloudinary.com/v1_1/dgsgohodv/image/upload', {method:'POST',body:fd});
       var data = await resp.json();
-      coverUrl = data.secure_url || null;
-    } catch(e) {}
+      if (!resp.ok || !data.secure_url || !hcSafeUrl(data.secure_url, true)) throw new Error('Upload failed');
+      coverUrl = data.secure_url;
+    } catch(e) { if (msg) msg.textContent = 'Slika nije otpremljena. Pokušajte ponovo.'; return; }
   }
 
   var slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + Date.now();
@@ -6850,11 +6807,13 @@ async function saveBlogPost(status) {
 }
 
 async function loadBlogAdminList() {
+  if (!(await hcRequireAdmin())) return;
   var db = getSupa();
   if (!db) return;
   var el = document.getElementById('blogAdminList');
   if (!el) return;
   var r = await db.from('blog_posts').select('id, title, tag, status, created_at').order('created_at', {ascending:false});
+  if (r.error) { el.textContent = 'Učitavanje nije uspelo. Pokušajte ponovo.'; return; }
   var posts = r.data || [];
   if (posts.length === 0) { el.innerHTML = '<div style="color:rgba(255,255,255,0.2);font-size:0.78rem;text-align:center;padding:8px;">Nema objava</div>'; return; }
   var statusColor = {published:'#30d158', draft:'#ff9f0a'};
@@ -6863,17 +6822,18 @@ async function loadBlogAdminList() {
     var sc = statusColor[p.status] || '#8e8e93';
     return '<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);">'
       + '<div style="flex:1;min-width:0;">'
-      + '<div style="font-size:0.8rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+p.title+'</div>'
-      + '<div style="font-size:0.68rem;color:rgba(255,255,255,0.3);">'+date+' &bull; '+p.tag+'</div>'
+      + '<div style="font-size:0.8rem;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+ hcEscape(p.title) +'</div>'
+      + '<div style="font-size:0.68rem;color:rgba(255,255,255,0.3);">'+date+' &bull; '+ hcEscape(p.tag) +'</div>'
       + '</div>'
-      + '<span style="font-size:0.65rem;font-weight:700;color:'+sc+';flex-shrink:0;">'+p.status.toUpperCase()+'</span>'
-      + '<button onclick="editBlogPost(\' + p.id + \')" style="background:rgba(10,132,255,0.15);border:1px solid rgba(10,132,255,0.25);border-radius:5px;color:#0a84ff;font-size:0.68rem;padding:3px 7px;cursor:pointer;flex-shrink:0;">Uredi</button>'
-      + '<button onclick="deleteBlogPost(\' + p.id + \')" style="background:rgba(255,69,58,0.1);border:1px solid rgba(255,69,58,0.2);border-radius:5px;color:#ff453a;font-size:0.68rem;padding:3px 7px;cursor:pointer;flex-shrink:0;">X</button>'
+      + '<span style="font-size:0.65rem;font-weight:700;color:'+sc+';flex-shrink:0;">'+ hcEscape(p.status.toUpperCase()) +'</span>'
+      + '<button data-hc-action="editBlogPost" data-id="' + hcEscape(p.id) + '" style="background:rgba(10,132,255,0.15);border:1px solid rgba(10,132,255,0.25);border-radius:5px;color:#0a84ff;font-size:0.68rem;padding:3px 7px;cursor:pointer;flex-shrink:0;">Uredi</button>'
+      + '<button data-hc-action="deleteBlogPost" data-id="' + hcEscape(p.id) + '" style="background:rgba(255,69,58,0.1);border:1px solid rgba(255,69,58,0.2);border-radius:5px;color:#ff453a;font-size:0.68rem;padding:3px 7px;cursor:pointer;flex-shrink:0;">X</button>'
       + '</div>';
   }).join('');
 }
 
 async function editBlogPost(id) {
+  if (!(await hcRequireAdmin())) return;
   var db = getSupa();
   if (!db) return;
   var r = await db.from('blog_posts').select('*').eq('id', id).single();
@@ -6893,21 +6853,25 @@ async function editBlogPost(id) {
 }
 
 async function deleteBlogPost(id) {
+  if (!(await hcRequireAdmin())) return;
   if (!confirm('Obrisati ovu objavu?')) return;
   var db = getSupa();
   if (!db) return;
-  await db.from('blog_posts').delete().eq('id', id);
+  var mutation = await db.from('blog_posts').delete().eq('id', id).select('id').single();
+  if (mutation.error) { alert('Promena nije sačuvana: ' + mutation.error.message); return; }
   loadBlogAdminList();
   loadBlog();
 }
 
 async function loadAdminComments() {
+  if (!(await hcRequireAdmin())) return;
   var el = document.getElementById('adminCommentsList');
   if (!el) return;
   el.innerHTML = '<div style="color:rgba(255,255,255,0.2);font-size:0.75rem;text-align:center;padding:8px;">Ucitavam...</div>';
   var db = getSupa();
   if (!db) return;
   var r = await db.from('blog_comments').select('id, full_name, content, created_at, post_id').order('created_at', {ascending:false});
+  if (r.error) { el.textContent = 'Učitavanje nije uspelo. Pokušajte ponovo.'; return; }
   var comments = r.data || [];
   if (comments.length === 0) {
     el.innerHTML = '<div style="color:rgba(255,255,255,0.2);font-size:0.75rem;text-align:center;padding:8px;">Nema komentara</div>';
@@ -6919,19 +6883,21 @@ async function loadAdminComments() {
     var text = c.content.length > 80 ? c.content.substring(0, 80) + '...' : c.content;
     return '<div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.05);">'
       + '<div style="flex:1;min-width:0;">'
-      + '<div style="font-size:0.75rem;font-weight:700;color:rgba(255,255,255,0.7);">' + name + ' <span style="font-weight:400;color:rgba(255,255,255,0.25);font-size:0.68rem;">' + date + '</span></div>'
-      + '<div style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:2px;word-break:break-word;">' + text + '</div>'
+      + '<div style="font-size:0.75rem;font-weight:700;color:rgba(255,255,255,0.7);">' + hcEscape(name) + ' <span style="font-weight:400;color:rgba(255,255,255,0.25);font-size:0.68rem;">' + date + '</span></div>'
+      + '<div style="font-size:0.75rem;color:rgba(255,255,255,0.4);margin-top:2px;word-break:break-word;">' + hcEscape(text) + '</div>'
       + '</div>'
-      + '<button onclick="deleteComment(\'' + c.id + '\')" style="flex-shrink:0;padding:4px 9px;background:rgba(255,69,58,0.1);border:1px solid rgba(255,69,58,0.2);border-radius:5px;color:#ff453a;font-size:0.68rem;cursor:pointer;">Obrisi</button>'
+      + '<button data-hc-action="deleteComment" data-id="' + hcEscape(c.id) + '" style="flex-shrink:0;padding:4px 9px;background:rgba(255,69,58,0.1);border:1px solid rgba(255,69,58,0.2);border-radius:5px;color:#ff453a;font-size:0.68rem;cursor:pointer;">Obrisi</button>'
       + '</div>';
   }).join('');
 }
 
 async function deleteComment(id) {
+  if (!(await hcRequireAdmin())) return;
   if (!confirm('Obrisati ovaj komentar?')) return;
   var db = getSupa();
   if (!db) return;
-  await db.from('blog_comments').delete().eq('id', id);
+  var mutation = await db.from('blog_comments').delete().eq('id', id).select('id').single();
+  if (mutation.error) { alert('Promena nije sačuvana: ' + mutation.error.message); return; }
   loadAdminComments();
 }
 
@@ -7185,7 +7151,7 @@ document.addEventListener('click', function(e){
 <script src="js/security.js"></script>
 <script src="js/ui-enhancements.js"></script>
 <script defer src="js/fuel-calculator.js"></script>
-<script defer src="js/push.js"></script>
+<!-- Push opt-in disabled until subscription storage and sender are configured. -->
 
 <!-- MOJE VOZILO WIDGET -->
 <div id="myVehicleWidget" class="mv-widget">

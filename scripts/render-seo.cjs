@@ -21,7 +21,8 @@ module.exports = function renderSEO(output, source) {
       ['name', 'description', meta.description], ['name', 'robots', meta.robots],
       ['property', 'og:title', meta.title], ['property', 'og:description', meta.description],
       ['property', 'og:url', meta.canonical], ['name', 'twitter:title', meta.title],
-      ['name', 'twitter:description', meta.description]
+      ['name', 'twitter:description', meta.description], ['property', 'og:image', meta.image],
+      ['name', 'twitter:image', meta.image], ['property', 'og:type', meta.pageId === 'page-korhex-article' ? 'article' : 'website']
     ]) {
       html = html.replace(new RegExp('<meta ' + attribute + '="' + key + '" content="[^"]*">'),
         '<meta ' + attribute + '="' + key + '" content="' + escape(value) + '">');
@@ -43,6 +44,9 @@ module.exports = function renderSEO(output, source) {
         html = html.replace(pattern, (_, open, tag, close) => open + content + close);
       }
       html = html.replace(/href="#" id="spWaBtn"/, 'href="https://wa.me/381600779443" id="spWaBtn"');
+    }
+    if (meta.pageId === 'page-korhex-article') {
+      html = html.replace('</head>', '<script type="application/ld+json" id="korhexArticleSchema">' + JSON.stringify(seo.article) + '</script>\n</head>');
     }
     return html;
   }

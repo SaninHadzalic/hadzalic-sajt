@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Privatnost i podaci | Hadzalic Coding</title>
+  <meta name="description" content="Informacije o podacima koje koristite na sajtu Hadzalic Coding, nalozima, porukama i izboru analitike.">
+  <link rel="canonical" href="https://hadzalic.co/privatnost.html">
+  <link rel="stylesheet" href="/css/variables.css">
+  <style>body{margin:0;background:var(--black);color:var(--text);font:17px/1.7 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:40px 24px 80px}a{color:#69b5ff}h1,h2{line-height:1.25}h2{margin-top:32px;font-size:1.3rem}button{padding:12px 18px;border:1px solid #69b5ff;border-radius:8px;background:transparent;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #69b5ff;outline-offset:4px}</style>
+</head>
+<body><main>
+  <a href="/">← Nazad na sajt</a>
+  <h1>Privatnost i podaci</h1>
+  <p>Ova stranica objašnjava podatke koje funkcije sajta Hadzalic Coding koriste. Za pitanja o svojim podacima kontaktirajte nas na <a href="tel:+381600779443">+381 60 077 9443</a> ili putem <a href="/kontakt">kontakt stranice</a>.</p>
+  <h2>Poruke i upiti za uslugu</h2>
+  <p>Podaci koje unesete u kontakt formu, poput imena, email adrese, telefona i poruke, koriste se za odgovor na upit. Upit za zakazivanje sadrži izabrano vozilo, usluge i napomenu. Slanje poruka koristi EmailJS. Nemojte u napomene unositi lozinke ili podatke o platnim karticama.</p>
+  <h2>Nalog, slike i recenzije</h2>
+  <p>Prijava i podaci naloga obrađuju se putem Supabase servisa. Profil može sadržati ime, email, telefon, sliku, izbor prijave za novosti i bodove. Slike koje pošaljete otpremaju se na Cloudinary. Recenzije i slike poslate za galeriju imaju postupak odobravanja; komentari bloga mogu biti javno prikazani uz ime.</p>
+  <h2>Lokalna podešavanja i statistika</h2>
+  <p>Browser čuva izbor kolačića, prijavu, izabrano vozilo i druga podešavanja u lokalnom skladištu. Sajt takođe beleži brojače poseta i klikova na usluge u Supabase bazi. Ti brojači su odvojeni od Google analitike.</p>
+  <p>Google Analytics i Google Ads oznake učitavaju se nakon izbora „Prihvati” u obaveštenju o kolačićima. Izbor „Odbij” sprečava njihovo učitavanje na narednom otvaranju stranice.</p>
+  <button type="button" id="resetConsent">Ponovo izaberi podešavanja analitike</button>
+  <script>document.getElementById('resetConsent').addEventListener('click',function(){localStorage.removeItem('cookieConsent');window.location.assign('/');});</script>
+  <h2>Spoljni sadržaji</h2>
+  <p>Blog i ugrađeni sadržaji, poput mapa, društvenih mreža i alata partnera, mogu uspostaviti vezu sa svojim dobavljačima. Otvaranjem WhatsApp-a ili drugih spoljnih linkova prelazite na njihove servise.</p>
+  <h2>Ispravka i brisanje podataka</h2>
+  <p>Ime, telefon i izbor prijave za novosti možete menjati u profilu. Za zahtev za pristup, ispravku ili brisanje drugih podataka obratite nam se preko navedenog kontakta. Brisanje lokalnih podataka browsera ne briše podatke naloga iz baze.</p>
+</main></body></html>

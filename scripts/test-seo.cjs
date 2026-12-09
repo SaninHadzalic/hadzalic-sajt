@@ -32,4 +32,4 @@ for (const [date, expected] of [
 assert.equal(seo.get('/usluge/carplay/?utm_source=test').canonical, 'https://hadzalic.co/usluge/carplay');
 assert.equal(seo.get('/booking').canonical, 'https://hadzalic.co/zakazi');
 assert.equal(seo.get('/admin').robots, 'noindex, follow');
-console.log('PASS: 18 unique route titles/canonicals, static service content, address/schema and 7 Belgrade hours boundary checks.');
+console.log('PASS: ' + Object.keys(seo.pages).length + ' unique route titles/canonicals, static service content, address/schema and 7 Belgrade hours boundary checks.');
