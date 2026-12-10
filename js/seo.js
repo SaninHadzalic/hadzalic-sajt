@@ -17,6 +17,7 @@
     '/usluge/faq': ['Pitanja o kodiranju i CarPlay-u | Hadzalic Coding', 'Odgovori o kompatibilnosti, postupku, terminima i podršci za automobilske softverske usluge.', 'page-service'],
     '/radovi': ['Radovi na vozilima | Hadzalic Coding Prijepolje', 'Pogledajte prikazane radove i primere automobilskog kodiranja, CarPlay-a i softverskih usluga Hadzalic Coding.', 'page-radovi'],
     '/o-nama': ['O nama | Hadzalic Coding Prijepolje', 'Upoznajte Hadzalic Coding, servis za automobilsko kodiranje i softverske usluge u Kovačevcu, Prijepolje.', 'page-o-nama'],
+    '/za-servise': ['Softverska podrška za servise | Hadzalic Coding', 'Partnerska saradnja za servise i tuning radionice. DPF, EGR i AdBlue softverska rešenja sa doživotnom garancijom, Flex + KORHEX i dolazak po dogovoru.', 'page-partners'],
     '/kontakt': ['Kontakt i lokacija | Hadzalic Coding Prijepolje', 'Bjelopoljski put 219, Kovačevac, Prijepolje 31300. Svakog dana 09:00–15:00. Telefon i WhatsApp: 060 077 9443.', 'page-kontakt'],
     '/zakazi': ['Zahtev za termin | Hadzalic Coding Prijepolje', 'Pošaljite podatke o vozilu i željenoj usluzi preko WhatsApp-a. Termin potvrđujemo nakon dogovora o mogućnostima, ceni i vremenu.', 'page-booking'],
     '/blog/korhex-ecu-otkljucavanje-2021': ['Flex + KORHEX: ECU otključavanje za vozila 2021+ | Hadzalic Coding', 'Nova Magicmotorsport Flex + KORHEX oprema u Hadzalic Coding. Saznajte šta donosi za VAG, Mercedes-Benz, Peugeot i kako proveravamo podršku za vaše vozilo.', 'page-korhex-article'],

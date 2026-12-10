@@ -89,6 +89,8 @@
 <link rel="stylesheet" href="css/style.css?v=20260531-blogfix">
 <link rel="stylesheet" href="css/korhex.css?v=20261209">
 <script defer src="js/korhex.js"></script>
+<link rel="stylesheet" href="css/partners.css?v=20261210">
+<script defer src="js/partners.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
 <!-- ═══ SCHEMA MARKUP — FAQ ═══ -->
@@ -259,6 +261,7 @@
     <a href="/radovi" class="nav-link" data-route="/radovi">
       <span>Radovi</span>
     </a>
+    <a href="/za-servise" class="nav-link" data-route="/za-servise"><span>Za servise</span></a>
     <a href="/o-nama" class="nav-link" data-route="/o-nama">
       <span>O nama</span>
     </a>
@@ -330,6 +333,7 @@
   <div class="slide-menu-label" data-i18n="menuLabelPages">Stranice</div>
   <div class="slide-menu-items">
     <a href="/usluge" class="menu-item" data-route="/usluge"><span class="mi-icon">⚡</span><span class="mi-name" data-i18n="menuPageUsluge">Naše Usluge</span><span class="mi-arr">→</span></a>
+    <a href="/za-servise" class="menu-item" data-route="/za-servise"><span class="mi-icon">⚙</span><span class="mi-name">Za servise</span><span class="mi-arr">→</span></a>
     <a href="/blog" class="menu-item" data-route="/blog"><span class="mi-icon">📰</span><span class="mi-name" data-i18n="menuPageBlog">Blog</span><span class="mi-arr">→</span></a>
     <a href="/kontakt" class="menu-item" data-route="/kontakt"><span class="mi-icon">📞</span><span class="mi-name" data-i18n="menuPageKontakt">Kontakt</span><span class="mi-arr">→</span></a>
   </div>
@@ -575,6 +579,7 @@
         <a href="/usluge" class="footer-nav-link" data-route="/usluge"><span data-i18n="navUsluge">Usluge</span></a>
         <a href="/blog" class="footer-nav-link" data-route="/blog"><span data-i18n="navBlog">Blog</span></a>
         <a href="/radovi" class="footer-nav-link" data-route="/radovi"><span data-i18n="footerRadovi">Naši Radovi</span></a>
+        <a href="/za-servise" class="footer-nav-link" data-route="/za-servise">Za servise</a>
         <a href="/kontakt" class="footer-nav-link" data-route="/kontakt"><span data-i18n="navKontakt">Kontakt</span></a>
       </div>
 
@@ -1024,6 +1029,7 @@
 <!-- ══════════════════════════════════════════
      BLOG PAGE
 ══════════════════════════════════════════ -->
+<!-- @include partners -->
 <!-- @include korhex-article -->
 
 <div class="page" id="page-blog">
@@ -2658,7 +2664,7 @@ function showPage(pageId, skipScroll) {
   }
   // Update active nav link
   if (navLinks) {
-    var routeMap = {'page-home':'/','page-usluge':'/usluge','page-blog':'/blog','page-korhex-article':'/blog','page-kontakt':'/kontakt','page-radovi':'/radovi','page-o-nama':'/o-nama'};
+    var routeMap = {'page-home':'/','page-usluge':'/usluge','page-blog':'/blog','page-korhex-article':'/blog','page-kontakt':'/kontakt','page-radovi':'/radovi','page-o-nama':'/o-nama','page-partners':'/za-servise'};
     navLinks.querySelectorAll('.nav-link').forEach(function(l) {
       l.classList.toggle('active', l.getAttribute('data-route') === (routeMap[pageId] || ''));
     });
@@ -2682,6 +2688,7 @@ function navigateTo(route, pushState) {
     '/blog/korhex-ecu-otkljucavanje-2021': 'page-korhex-article',
     '/kontakt': 'page-kontakt',
     '/radovi': 'page-radovi',
+    '/za-servise': 'page-partners',
     '/o-nama': 'page-o-nama',
     '/zakazi': 'page-booking',
     '/booking': 'page-booking'
@@ -2774,6 +2781,7 @@ function handleRoute(pushState) {
   // Main pages
   if (path === '/usluge') { navigateTo('/usluge', pushState); return; }
   if (path === '/radovi') { navigateTo('/radovi', pushState); return; }
+  if (path === '/za-servise') { navigateTo('/za-servise', pushState); return; }
   if (path === '/o-nama') { navigateTo('/o-nama', pushState); return; }
   if (path === '/kontakt') { navigateTo('/kontakt', pushState); return; }
   if (path === '/zakazi' || path === '/booking') {

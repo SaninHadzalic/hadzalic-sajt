@@ -13,7 +13,7 @@ for (const entry of entries) {
   fs.cpSync(source, path.join(output, entry), { recursive: true });
 }
 let source = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-for (const name of ['korhex-home', 'korhex-article']) {
+for (const name of ['korhex-home', 'korhex-article', 'partners']) {
   const marker = '<!-- @include ' + name + ' -->';
   if (!source.includes(marker)) throw new Error('Missing content marker: ' + name);
   source = source.replace(marker, fs.readFileSync(path.join(root, 'content', name + '.html'), 'utf8'));

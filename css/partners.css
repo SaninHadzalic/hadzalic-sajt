@@ -1,0 +1,35 @@
+/* Partner page and homepage invitation. */
+#page-partners{background:#03070c;color:#f4f8fc;}
+.pt-hero{display:grid;grid-template-columns:1.35fr 1fr;gap:70px;align-items:center;padding-block:70px 80px;}
+.pt-hero h1{font:800 clamp(2.7rem,4.6vw,4.7rem)/1.08 'Exo 2',sans-serif;letter-spacing:-.04em;margin:24px 0;}
+.pt-hero h1 span{color:#48a8ff;}
+.pt-lead{color:#a8b6c8;font-size:1.08rem;line-height:1.85;max-width:650px;}
+.pt-proof{padding:36px;border:1px solid #254564;background:linear-gradient(145deg,#10283f,#07121e);border-radius:12px;}
+.pt-proof>strong{display:block;font:800 clamp(5rem,8vw,8rem)/1.15 'Exo 2',sans-serif;letter-spacing:-.06em;}
+.pt-proof>strong span{color:#48a8ff;}
+.pt-proof h2{font:600 1.3rem/1.5 'Exo 2',sans-serif;margin:12px 0;}
+.pt-proof p,.pt-card p,.pt-steps p{color:#a8b6c8;font-size:.96rem;line-height:1.8;}
+.pt-proof-footer{margin-top:26px;padding-top:22px;border-top:1px solid #294159;color:#8eb6da;font-size:.65rem;line-height:1.7;letter-spacing:.1em;}
+.pt-section{padding-block:65px;}
+.pt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+.pt-card{padding:32px;background:#0a1420;border:1px solid #203248;border-radius:8px;}
+.pt-number{color:#65b3ff;font-size:.7rem;letter-spacing:.12em;font-weight:700;}
+.pt-card h3,.pt-steps h3{font:700 1.35rem/1.35 'Exo 2',sans-serif;margin:18px 0 12px;color:#f4f8fc;}
+.pt-guarantee{display:grid;grid-template-columns:150px 1fr;gap:35px;align-items:center;padding:44px;border:1px solid #335f88;border-radius:12px;background:linear-gradient(110deg,#102b45,#09121d);margin-block:30px;}
+.pt-guarantee-mark{font-size:8rem;line-height:1;color:#65b3ff;text-align:center;}
+.pt-guarantee h2{font:700 clamp(1.8rem,3vw,2.7rem)/1.2 'Exo 2',sans-serif;letter-spacing:-.03em;margin:12px 0 20px;}
+.pt-guarantee p:not(.kh-eyebrow){color:#b9c9d9;line-height:1.85;max-width:840px;}
+.pt-guarantee .pt-fine-print{font-size:.83rem;margin-top:18px;color:#93a9be;}
+.pt-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;padding:0;}
+.pt-steps li{border-top:1px solid #2a4057;padding-top:25px;}
+.pt-steps li>span{color:#65b3ff;font:700 1rem 'Orbitron',sans-serif;}
+.pt-contact{background:#09131f;padding-block:80px 100px;scroll-margin-top:100px;}
+#partnerInquiry textarea{width:100%;resize:vertical;min-height:125px;background:#07111d;border:1px solid #34465a;border-radius:5px;color:#f4f8fc;padding:13px;font:inherit;line-height:1.6;}
+#partnerInquiry textarea:focus{outline:2px solid #48a8ff;outline-offset:2px;}
+.pt-home{display:grid;grid-template-columns:1fr auto;align-items:center;gap:36px;margin-block:45px 20px;padding:36px;border:1px solid #2b4e71;border-left:3px solid #48a8ff;border-radius:8px;background:linear-gradient(110deg,#10243a,#08111c);}
+.pt-home h2{font:700 clamp(1.7rem,2.8vw,2.5rem)/1.2 'Exo 2',sans-serif;color:#f4f8fc;margin:10px 0;}
+.pt-home p:not(.kh-eyebrow){color:#a8b6c8;line-height:1.75;max-width:750px;}
+@media(min-width:1101px){nav .nav-links,body:has(#page-home.active) nav .nav-links{gap:clamp(16px,2.1vw,32px) !important;}nav .nav-link{white-space:nowrap;}}
+@media(min-width:901px) and (max-width:1200px){nav,body:has(#page-home.active) nav{grid-template-columns:190px 1fr 52px !important;gap:18px !important;}nav .nav-logo,body:has(#page-home.active) nav .nav-logo{width:190px !important;}nav .nav-links,body:has(#page-home.active) nav .nav-links{gap:16px !important;}nav .nav-link{font-size:.72rem !important;white-space:nowrap;}nav .nav-booking,body:has(#page-home.active) nav .nav-booking{min-width:48px !important;width:48px !important;padding:0 !important;}nav .nav-booking span,body:has(#page-home.active) nav .nav-booking span{display:none !important;}}
+@media(max-width:1100px){.pt-hero{gap:30px;}.pt-proof{padding:26px;}}
+@media(max-width:700px){.pt-hero{grid-template-columns:1fr;padding-block:115px 40px;gap:35px;}.pt-hero h1{font-size:2.7rem;}.pt-grid,.pt-steps,.pt-home{grid-template-columns:1fr;}.pt-section{padding-block:40px;}.pt-guarantee{grid-template-columns:1fr;gap:10px;padding:26px;}.pt-guarantee-mark{text-align:left;font-size:5rem;}.pt-contact{padding-block:55px 95px;}.pt-home{padding:26px;gap:22px;}.pt-home .kh-button{width:100%;}.pt-card{padding:26px;}}
