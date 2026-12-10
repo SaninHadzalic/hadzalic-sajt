@@ -7346,8 +7346,7 @@ body:has(#page-home.active) nav .hamburger,
 body:has(#page-home.active) nav .nav-tagline,
 body:has(#page-home.active) nav .nav-back,
 body:has(#page-home.active) nav .nav-theme,
-body:has(#page-home.active) nav .nav-account,
-body:has(#page-home.active) nav .nav-link[href="/blog"]{
+body:has(#page-home.active) nav .nav-account{
   display:none !important;
 }
 
@@ -7759,8 +7758,7 @@ nav .hamburger,
 nav .nav-tagline,
 nav .nav-back,
 nav .nav-theme,
-nav .nav-account,
-nav .nav-link[href="/blog"]{
+nav .nav-account{
   display:none !important;
 }
 
